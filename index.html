@@ -1,0 +1,5565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAMY – Anglais CAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD700;--gold-dark:#B8860B;--gold-light:#FFF8DC;--crimson:#8B0000;--crimson-light:#DC143C;--navy:#08081e;--navy-mid:#14144a;--parchment:#F5E6C8;--silver:#B0B8C8;--purple:#4B0082;--purple-light:#7B2FBE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lato',sans-serif;background:var(--navy);min-height:100vh;color:var(--parchment);background-image:radial-gradient(ellipse at 20% 20%,rgba(75,0,130,.25) 0,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,0,0,.18) 0,transparent 50%)}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{0%{opacity:.08;transform:scale(1)}100%{opacity:.7;transform:scale(1.4)}}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.app-header{text-align:center;padding:18px 20px 12px;border-bottom:1px solid rgba(255,215,0,.2);background:rgba(8,8,30,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
+.app-header h1{font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);text-shadow:none;letter-spacing:1px}
+.app-header .subtitle{font-size:.78rem;color:var(--silver);letter-spacing:2px;margin-top:2px;text-transform:uppercase}
+.main-content{flex:1;padding:20px;max-width:860px;margin:0 auto;width:100%}
+.screen{display:none;animation:fadeIn .35s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:linear-gradient(135deg,rgba(20,20,74,.9),rgba(8,8,30,.95));border:1px solid rgba(255,215,0,.25);border-radius:14px;padding:28px;box-shadow:0 6px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,215,0,.08);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card-title{font-family:'Cinzel',serif;color:var(--gold);font-size:1.3rem;margin-bottom:20px;text-align:center;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 26px;border-radius:8px;font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;border:none;transition:all .22s ease;letter-spacing:1px;text-transform:uppercase;position:relative;overflow:hidden}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-dark));color:var(--navy);box-shadow:0 3px 14px rgba(255,215,0,.25)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(255,215,0,.45)}
+.btn-crimson{background:linear-gradient(135deg,var(--crimson),var(--crimson-light),var(--crimson));color:#fff;box-shadow:0 3px 14px rgba(220,20,60,.25)}
+.btn-crimson:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(220,20,60,.45)}
+.btn-navy{background:rgba(255,255,255,.07);color:var(--parchment);border:1px solid rgba(255,215,0,.25)}
+.btn-navy:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+.btn-green{background:linear-gradient(135deg,#1a4d1a,#2e7d2e);color:#fff;box-shadow:0 3px 14px rgba(30,120,30,.25)}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(30,120,30,.4)}
+.btn-sm{padding:8px 16px;font-size:.8rem}
+.btn-full{width:100%;margin-top:9px}
+.input-field{width:100%;padding:11px 15px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.28);color:var(--parchment);font-size:1rem;font-family:'Lato',sans-serif;transition:border-color .2s,box-shadow .2s;outline:none}
+.input-field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,.12)}
+.input-field::placeholder{color:rgba(245,230,200,.35)}
+select.input-field option{background:var(--navy-mid);color:var(--parchment)}
+.input-label{font-size:.8rem;color:var(--silver);margin-bottom:5px;display:block;letter-spacing:1px;text-transform:uppercase}
+/* HOME */
+.home-logo{text-align:center;padding:36px 0 24px}
+.home-logo .crest{font-size:5rem;display:block;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 18px gold)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.home-logo h2{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);letter-spacing:5px;text-shadow:0 0 28px rgba(255,215,0,.4);margin-top:10px}
+.home-logo p{color:var(--silver);font-size:.88rem;letter-spacing:2px;margin-top:6px}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+@media(max-width:540px){.portal-grid{grid-template-columns:1fr}}
+.portal-card{background:linear-gradient(135deg,rgba(20,20,74,.82),rgba(8,8,30,.9));border:1px solid rgba(255,215,0,.2);border-radius:14px;padding:26px 20px;text-align:center;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}
+.portal-card:hover{transform:translateY(-4px);border-color:rgba(255,215,0,.55);box-shadow:0 10px 36px rgba(0,0,0,.4)}
+.portal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.portal-card.student::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.portal-card.teacher::before{background:linear-gradient(90deg,transparent,var(--crimson-light),transparent)}
+.portal-card .icon{font-size:2.8rem;display:block;margin-bottom:10px}
+.portal-card h3{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;letter-spacing:2px}
+.portal-card p{color:var(--silver);font-size:.78rem;margin-top:7px}
+/* STUDENT WELCOME */
+.student-welcome{background:linear-gradient(135deg,rgba(75,0,130,.25),rgba(139,0,0,.15));border:1px solid rgba(255,215,0,.18);border-radius:11px;padding:18px;margin-bottom:20px;text-align:center}
+.student-welcome h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+.class-badge{display:inline-block;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);border-radius:20px;padding:3px 14px;font-size:.78rem;color:var(--gold);margin-top:7px;letter-spacing:2px}
+/* THEMES */
+.themes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.theme-card{background:linear-gradient(135deg,rgba(20,20,74,.88),rgba(8,8,30,.94));border:1px solid rgba(255,215,0,.18);border-radius:13px;padding:18px;cursor:pointer;transition:all .28s ease;position:relative;overflow:hidden}
+.theme-card:hover{transform:translateY(-3px);border-color:rgba(255,215,0,.48);box-shadow:0 9px 28px rgba(0,0,0,.38)}
+.theme-card .theme-icon{font-size:1.8rem;margin-bottom:8px;display:block}
+.theme-card h3{font-family:'Cinzel',serif;color:var(--gold);font-size:.88rem;letter-spacing:1px}
+.theme-card .theme-meta{font-size:.74rem;color:var(--silver);margin-top:5px}
+.progress-bar-wrap{margin-top:9px;background:rgba(255,255,255,.07);border-radius:20px;height:5px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--gold-dark),var(--gold));transition:width .5s ease}
+.theme-status{position:absolute;top:10px;right:10px;font-size:.65rem;padding:2px 9px;border-radius:20px;font-weight:700;letter-spacing:1px}
+.status-done{background:rgba(46,125,46,.28);color:#90EE90;border:1px solid rgba(46,125,46,.45)}
+.status-in-progress{background:rgba(255,215,0,.14);color:var(--gold);border:1px solid rgba(255,215,0,.38)}
+.status-new{background:rgba(255,255,255,.04);color:var(--silver);border:1px solid rgba(255,255,255,.13)}
+/* LEVELS */
+.levels-header{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.levels-header .back-btn{cursor:pointer;color:var(--gold);font-size:1.2rem;transition:transform .18s;flex-shrink:0}
+.levels-header .back-btn:hover{transform:translateX(-3px)}
+.levels-header h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem}
+.levels-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.level-tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,215,0,.2);background:rgba(255,255,255,.04);color:var(--silver);transition:all .2s}
+.level-tab.active,.level-tab:hover{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.45);color:var(--gold)}
+.level-tab.done{border-color:rgba(46,125,46,.4);background:rgba(46,125,46,.08)}
+.exercises-list{display:flex;flex-direction:column;gap:9px}
+.exercise-row{display:flex;align-items:center;gap:12px;padding:13px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.14);border-radius:10px;cursor:pointer;transition:all .22s}
+.exercise-row:hover{background:rgba(255,255,255,.08);border-color:rgba(255,215,0,.32)}
+.exercise-row .ex-icon{font-size:1.3rem;flex-shrink:0}
+.exercise-row .ex-info{flex:1}
+.exercise-row .ex-info h5{color:var(--parchment);font-size:.88rem;margin-bottom:2px}
+.exercise-row .ex-info p{color:var(--silver);font-size:.74rem}
+.ex-score-badge{background:rgba(255,215,0,.13);border:1px solid rgba(255,215,0,.28);border-radius:20px;padding:3px 10px;font-size:.72rem;color:var(--gold);font-weight:700;white-space:nowrap}
+.ex-done-icon{font-size:1.1rem}
+/* EXERCISE */
+.exercise-header{margin-bottom:20px}
+.ex-breadcrumb{font-size:.72rem;color:var(--silver);margin-bottom:7px;letter-spacing:1px;text-transform:uppercase}
+.exercise-header h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;letter-spacing:1px}
+.ex-type-badge{display:inline-block;background:rgba(75,0,130,.28);border:1px solid rgba(123,47,190,.45);border-radius:20px;padding:3px 13px;font-size:.74rem;color:#C77DFF;margin-top:5px;letter-spacing:1px}
+.question-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.13);border-radius:12px;padding:18px;margin-bottom:14px;transition:all .28s}
+.question-card.answered-correct{border-color:rgba(46,125,46,.55);background:rgba(46,125,46,.07)}
+.question-card.answered-wrong{border-color:rgba(220,20,60,.45);background:rgba(220,20,60,.05)}
+.q-number{font-size:.7rem;color:var(--silver);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.q-text{color:var(--parchment);font-size:.97rem;margin-bottom:14px;line-height:1.65}
+.q-text strong,.q-text b{color:var(--gold)}
+/* QCM */
+.qcm-options{display:flex;flex-direction:column;gap:7px}
+.qcm-option{padding:10px 15px;border-radius:7px;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.14);color:var(--parchment);font-size:.93rem;transition:all .18s;text-align:left}
+.qcm-option:hover:not(.disabled){background:rgba(255,215,0,.09);border-color:rgba(255,215,0,.38)}
+.qcm-option.selected-correct{background:rgba(46,125,46,.22);border-color:#4CAF50;color:#90EE90}
+.qcm-option.selected-wrong{background:rgba(220,20,60,.18);border-color:#DC143C;color:#FFB3B3}
+.qcm-option.show-correct{background:rgba(46,125,46,.12);border-color:rgba(46,125,46,.45)}
+.qcm-option.disabled{cursor:default;pointer-events:none}
+/* FILL */
+.blank-sentence{font-size:.97rem;line-height:2.2;color:var(--parchment)}
+.blank-input{display:inline-block;border:none;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font-size:.97rem;font-family:'Lato',sans-serif;width:110px;text-align:center;outline:none;padding:0 4px;margin:0 4px;transition:border-color .2s}
+.blank-input.correct{border-color:#4CAF50;color:#90EE90}
+.blank-input.wrong{border-color:#DC143C;color:#FFB3B3}
+/* ORDER */
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;min-height:38px}
+.word-token{padding:6px 13px;border-radius:6px;cursor:pointer;background:rgba(75,0,130,.28);border:1px solid rgba(123,47,190,.45);color:#C77DFF;font-size:.88rem;transition:all .18s;user-select:none}
+.word-token:hover{background:rgba(75,0,130,.48);transform:translateY(-1px)}
+.word-token.used{opacity:.28;cursor:default;pointer-events:none}
+.answer-area{display:flex;flex-wrap:wrap;gap:7px;min-height:38px;padding:9px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,215,0,.28);border-radius:8px;align-items:center}
+.answer-token{padding:6px 13px;border-radius:6px;cursor:pointer;background:rgba(255,215,0,.13);border:1px solid rgba(255,215,0,.36);color:var(--gold);font-size:.88rem;transition:all .18s}
+.answer-token:hover{background:rgba(255,215,0,.22)}
+/* ERROR */
+.error-sentence{font-size:.97rem;color:var(--parchment);line-height:1.7;margin-bottom:11px}
+.error-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.error-option{padding:11px;border-radius:8px;cursor:pointer;text-align:center;border:1px solid rgba(255,215,0,.2);transition:all .18s;font-size:.88rem;color:var(--parchment);background:rgba(255,255,255,.04)}
+.error-option:hover:not(.disabled){transform:translateY(-1px);border-color:rgba(255,215,0,.4)}
+.error-option.correct-opt{background:rgba(46,125,46,.18);border-color:rgba(46,125,46,.5);color:#90EE90}
+.error-option.wrong-opt{background:rgba(220,20,60,.14);border-color:rgba(220,20,60,.4);color:#FFB3B3}
+.error-option.show-correct-opt{background:rgba(46,125,46,.1);border-color:rgba(46,125,46,.38)}
+.error-option.disabled{cursor:default;pointer-events:none}
+/* FEEDBACK */
+.feedback-box{margin-top:11px;padding:13px 15px;border-radius:9px;font-size:.86rem;line-height:1.65;border-left:3px solid}
+.feedback-correct{background:rgba(46,125,46,.13);border-color:#4CAF50;color:#A5D6A7}
+.feedback-wrong{background:rgba(220,20,60,.09);border-color:#DC143C;color:#FFB3B3}
+.feedback-box .correction{color:var(--parchment);margin-top:5px;font-weight:700}
+.feedback-box .explanation{color:var(--silver);font-size:.82rem;margin-top:3px;font-style:italic}
+/* NAV */
+.ex-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:8px}
+.ex-progress{font-size:.82rem;color:var(--silver)}
+/* RESULTS */
+.results-card{text-align:center}
+.score-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(255,215,0,.18);position:relative}
+.score-ring-inner{width:100px;height:100px;border-radius:50%;background:var(--navy-mid);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:1}
+.score-ring-label .score-pct{font-family:'Cinzel',serif;font-size:1.7rem;color:var(--gold);display:block}
+.score-ring-label .score-sub{font-size:.72rem;color:var(--silver)}
+.result-message{font-size:1.05rem;color:var(--parchment);margin-bottom:18px}
+.result-message strong{color:var(--gold);font-family:'Cinzel',serif}
+/* TEACHER */
+.teacher-header{background:linear-gradient(135deg,rgba(139,0,0,.18),rgba(75,0,130,.18));border:1px solid rgba(220,20,60,.28);border-radius:11px;padding:18px;margin-bottom:20px;text-align:center}
+.teacher-header h2{font-family:'Cinzel',serif;color:var(--crimson-light);font-size:1.2rem;letter-spacing:2px}
+.teacher-tabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
+.teacher-tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--silver);transition:all .18s}
+.teacher-tab.active{background:rgba(220,20,60,.18);border-color:rgba(220,20,60,.45);color:var(--crimson-light)}
+.teacher-section{display:none}
+.teacher-section.active{display:block;animation:fadeIn .3s ease}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin-bottom:20px}
+.stat-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.18);border-radius:9px;padding:14px;text-align:center}
+.stat-box .stat-val{font-family:'Cinzel',serif;font-size:1.8rem;color:var(--gold)}
+.stat-box .stat-lbl{font-size:.72rem;color:var(--silver);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+.student-list{display:flex;flex-direction:column;gap:7px}
+.student-row{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:rgba(255,255,255,.04);border-radius:9px;border:1px solid rgba(255,255,255,.07);flex-wrap:wrap;gap:7px}
+.student-row .s-name{font-weight:700;color:var(--parchment);font-size:.9rem}
+.student-row .s-class{font-size:.74rem;color:var(--silver)}
+.student-row .s-progress{font-size:.78rem;color:var(--gold)}
+/* TOAST */
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:rgba(20,20,74,.96);border:1px solid rgba(255,215,0,.38);color:var(--parchment);padding:11px 22px;border-radius:30px;font-size:.88rem;z-index:9999;opacity:0;transition:opacity .28s;pointer-events:none;backdrop-filter:blur(10px);white-space:nowrap}
+.toast.show{opacity:1}
+/* FOOTER */
+.app-footer{text-align:center;padding:14px 20px;border-top:1px solid rgba(255,215,0,.1);background:rgba(8,8,30,.85);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.footer-text{font-size:.74rem;color:rgba(255,255,255,.3);letter-spacing:1px}
+.rgpd-btn{font-size:.72rem;color:rgba(255,215,0,.45);cursor:pointer;border:1px solid rgba(255,215,0,.18);border-radius:20px;padding:3px 11px;transition:all .18s;background:none;font-family:'Lato',sans-serif}
+.rgpd-btn:hover{color:var(--gold);border-color:rgba(255,215,0,.45)}
+/* ID COLS */
+.id-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+/* RGPD */
+.rgpd-content h3{font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px;margin-top:16px}
+.rgpd-content h3:first-child{margin-top:0}
+.rgpd-content p{color:var(--silver);font-size:.88rem;line-height:1.7;margin-bottom:8px}
+/* MISC */
+.divider{border:none;border-top:1px solid rgba(255,215,0,.12);margin:18px 0}
+textarea.input-field{resize:vertical;min-height:80px}
+@media(max-width:480px){.main-content{padding:10px}.card{padding:18px}.error-options{grid-template-columns:1fr}.ex-nav{justify-content:center}}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.bounce{animation:bounce .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes bounce{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}60%{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="toast" id="toast"></div>
+<div id="app">
+  <header class="app-header">
+    <h1>GRAMY</h1>
+    <p class="subtitle">English Grammar – CAP</p>
+  </header>
+  <main class="main-content">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="home-logo">
+        <span class="crest">🏰</span>
+        <h2>GRAMY ACADEMY</h2>
+        <p>Maîtrise la grammaire anglaise ✨</p>
+      </div>
+      <div class="portal-grid">
+        <div class="portal-card student" onclick="showPortal('student')">
+          <span class="icon">🧙</span>
+          <h3>Espace Élève</h3>
+          <p>Commence ton aventure grammaticale</p>
+        </div>
+        <div class="portal-card teacher" onclick="showPortal('teacher')">
+          <span class="icon">📜</span>
+          <h3>Espace Prof</h3>
+          <p>Tableau de bord &amp; paramètres</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT LOGIN -->
+    <div class="screen" id="screen-student-login">
+      <div class="card" style="max-width:400px;margin:40px auto">
+        <div class="card-title">🧙 Accès Élève</div>
+        <p style="text-align:center;color:var(--silver);font-size:.85rem;margin-bottom:18px">Entre le code de ta classe</p>
+        <label class="input-label">Code classe</label>
+        <input type="password" class="input-field" id="student-code-input" placeholder="••••••" style="text-align:center;letter-spacing:4px;font-size:1.1rem" maxlength="20" onkeydown="if(event.key==='Enter')checkStudentCode()">
+        <button class="btn btn-gold btn-full" onclick="checkStudentCode()" style="margin-top:14px">✨ Entrer</button>
+        <button class="btn btn-navy btn-full btn-sm" onclick="goHome()" style="margin-top:8px">← Retour</button>
+      </div>
+    </div>
+
+    <!-- STUDENT ID -->
+    <div class="screen" id="screen-student-id">
+      <div class="card" style="max-width:460px;margin:30px auto">
+        <div class="card-title">👤 Identification</div>
+        <div class="id-cols">
+          <div>
+            <label class="input-label">2 lettres du prénom</label>
+            <input class="input-field" id="id-firstname" placeholder="MA" maxlength="2" style="text-transform:uppercase;letter-spacing:5px;text-align:center;font-size:1.4rem;font-weight:700" oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div>
+            <label class="input-label">2 lettres du nom</label>
+            <input class="input-field" id="id-lastname" placeholder="DU" maxlength="2" style="text-transform:uppercase;letter-spacing:5px;text-align:center;font-size:1.4rem;font-weight:700" oninput="this.value=this.value.toUpperCase()">
+          </div>
+        </div>
+        <label class="input-label">Classe</label>
+        <input class="input-field" id="id-class" placeholder="ex: AS1, EPC2…" maxlength="12" style="text-transform:uppercase;margin-bottom:16px" oninput="this.value=this.value.toUpperCase()">
+        <button class="btn btn-gold btn-full" onclick="validateStudentId()">⚡ C'est parti !</button>
+        <button class="btn btn-navy btn-full btn-sm" onclick="showScreen('screen-student-login')" style="margin-top:8px">← Retour</button>
+      </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div class="screen" id="screen-student-dashboard">
+      <div class="student-welcome">
+        <h2 id="welcome-name">Bienvenue !</h2>
+        <span class="class-badge" id="welcome-class"></span>
+      </div>
+      <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase">📚 Choisis ton thème</h3>
+      <div class="themes-grid" id="themes-grid"></div>
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+        <button class="btn btn-navy btn-sm" onclick="exportPDF()">📄 Fiche bilan PDF</button>
+        <button class="btn btn-navy btn-sm" onclick="logout()">🚪 Déconnexion</button>
+      </div>
+    </div>
+
+    <!-- THEME DETAIL -->
+    <div class="screen" id="screen-theme-detail">
+      <div class="levels-header">
+        <span class="back-btn" onclick="showScreen('screen-student-dashboard')">◀</span>
+        <h2 id="theme-detail-title"></h2>
+      </div>
+      <div class="levels-tabs" id="levels-tabs"></div>
+      <div class="exercises-list" id="exercises-list"></div>
+    </div>
+
+    <!-- EXERCISE -->
+    <div class="screen" id="screen-exercise">
+      <div class="exercise-header">
+        <div class="ex-breadcrumb" id="ex-breadcrumb"></div>
+        <h2 id="ex-title"></h2>
+        <span class="ex-type-badge" id="ex-type-badge"></span>
+      </div>
+      <div id="exercise-content"></div>
+      <div class="ex-nav">
+        <span class="ex-progress" id="ex-progress-text"></span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-navy btn-sm" id="btn-check" onclick="checkAnswer()" style="display:none">✔ Valider</button>
+          <button class="btn btn-gold btn-sm" id="btn-next" onclick="nextQuestion()" style="display:none">Suivant →</button>
+          <button class="btn btn-green btn-sm" id="btn-finish" onclick="finishExercise()" style="display:none">Terminer ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="screen" id="screen-results">
+      <div class="card results-card">
+        <div class="score-ring" id="score-ring-svg" style="width:130px;height:130px;margin:0 auto 18px">
+          <svg viewBox="0 0 36 36" style="width:130px;height:130px;position:absolute;top:0;left:0">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2.8"/>
+            <circle id="score-arc" cx="18" cy="18" r="15.9" fill="none" stroke="var(--gold)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" style="transition:stroke-dasharray 1s ease"/>
+          </svg>
+          <div class="score-ring-inner">
+            <div class="score-ring-label">
+              <span class="score-pct" id="results-pct">--</span>
+              <span class="score-sub">Score</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="card-title" id="results-title">Exercice terminé !</h2>
+        <p class="result-message" id="results-message"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-navy btn-sm" onclick="returnToTheme()">← Retour aux exercices</button>
+          <button class="btn btn-gold btn-sm" onclick="exportPDF()">📄 Fiche bilan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHER LOGIN -->
+    <div class="screen" id="screen-teacher-login">
+      <div class="card" style="max-width:360px;margin:40px auto">
+        <div class="card-title" style="color:var(--crimson-light)">📜 Accès Professeur</div>
+        <label class="input-label">Code professeur</label>
+        <input type="password" class="input-field" id="teacher-code-input" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkTeacherCode()">
+        <button class="btn btn-crimson btn-full" onclick="checkTeacherCode()" style="margin-top:12px">Accéder au tableau de bord</button>
+        <button class="btn btn-navy btn-full btn-sm" onclick="goHome()" style="margin-top:8px">← Retour</button>
+      </div>
+    </div>
+
+    <!-- TEACHER DASHBOARD -->
+    <div class="screen" id="screen-teacher-dashboard">
+      <div class="teacher-header"><h2>📜 Tableau de Bord Professeur</h2></div>
+      <div class="teacher-tabs">
+        <div class="teacher-tab active" onclick="switchTeacherTab('settings')">⚙️ Paramètres</div>
+        <div class="teacher-tab" onclick="switchTeacherTab('export')">📤 Mise à jour</div>
+      </div>
+
+      <div class="teacher-section active" id="tab-settings">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div>
+            <label class="input-label">Code élève actuel</label>
+            <div style="display:flex;gap:9px;align-items:center">
+              <input class="input-field" id="setting-student-code" placeholder="Code élève" style="flex:1">
+              <button class="btn btn-gold btn-sm" onclick="saveStudentCode()">💾 Sauver</button>
+            </div>
+          </div>
+          <div>
+            <label class="input-label">Nouveau code professeur</label>
+            <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+              <input type="password" class="input-field" id="setting-new-teacher-code" placeholder="Nouveau code" style="flex:1">
+              <button class="btn btn-crimson btn-sm" onclick="saveTeacherCode()">💾 Sauver</button>
+            </div>
+          </div>
+          <div>
+            <label class="input-label">Réinitialiser les données élèves</label>
+            <button class="btn btn-navy btn-sm" onclick="resetAllData()">⚠️ Réinitialiser tout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-section" id="tab-export">
+        <div class="card">
+          <h3 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:11px">📤 Ajouter des exercices</h3>
+          <p style="color:var(--silver);font-size:.86rem;line-height:1.65;margin-bottom:14px">
+            Collez ici le JSON des nouveaux exercices (même format que les exercices existants), puis téléchargez le fichier HTML mis à jour pour le redéployer sur GitHub / Vercel.
+          </p>
+          <label class="input-label">JSON des nouveaux exercices</label>
+          <textarea class="input-field" id="new-exercises-json" rows="7" placeholder='[{"themeId":7,"themeName":"...","level":1,...}]'></textarea>
+          <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
+            <button class="btn btn-navy btn-sm" onclick="validateNewExercises()">✔ Valider JSON</button>
+            <button class="btn btn-gold btn-sm" onclick="downloadUpdatedHTML()">⬇ Télécharger HTML mis à jour</button>
+          </div>
+          <div id="json-validation-result" style="margin-top:11px;font-size:.84rem"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="btn btn-navy btn-sm" onclick="logout()">🚪 Déconnexion</button>
+      </div>
+    </div>
+
+    <!-- RGPD -->
+    <div class="screen" id="screen-rgpd">
+      <div class="card">
+        <div class="card-title">🔒 Confidentialité &amp; RGPD</div>
+        <div class="rgpd-content">
+          <h3>Données collectées</h3>
+          <p>Cette application collecte uniquement les données nécessaires à son fonctionnement pédagogique : les deux premières lettres du prénom et du nom, la classe, et les résultats aux exercices.</p>
+          <h3>Stockage</h3>
+          <p>Toutes les données sont stockées localement dans votre navigateur (localStorage). Aucune donnée n'est transmise à un serveur externe.</p>
+          <h3>Finalité</h3>
+          <p>Les données sont utilisées uniquement dans le cadre de l'apprentissage de la grammaire anglaise et du suivi pédagogique.</p>
+          <h3>Vos droits</h3>
+          <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression. Contactez votre enseignant pour exercer ces droits.</p>
+          <p style="color:rgba(245,230,200,.35);font-size:.78rem;margin-top:18px">Cette page sera complétée ultérieurement.</p>
+        </div>
+        <button class="btn btn-navy btn-sm" onclick="goBack()" style="margin-top:16px">← Retour</button>
+      </div>
+    </div>
+
+  </main>
+  <footer class="app-footer">
+    <span class="footer-text">Créé par C. Iemfre</span>
+    <button class="rgpd-btn" onclick="prevScreen=currentScreen;showScreen('screen-rgpd')">🔒 RGPD</button>
+  </footer>
+</div>
+
+<script>
+// =====================================================
+// EXERCISES DATA
+// =====================================================
+const EXERCISES = [
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – Nourriture",
+    "instructions": "Choisis la bonne forme du verbe au présent simple (forme affirmative).",
+    "questions": [
+      {
+        "text": "She ___ an apple every morning.",
+        "options": [
+          "eat",
+          "eats",
+          "eating",
+          "ate"
+        ],
+        "correct": 1,
+        "explanation": "Avec she/he/it, on ajoute -s au verbe. → She eats."
+      },
+      {
+        "text": "I ___ pizza on Fridays.",
+        "options": [
+          "likes",
+          "liking",
+          "like",
+          "liked"
+        ],
+        "correct": 2,
+        "explanation": "Avec I, le verbe ne prend pas de -s. → I like."
+      },
+      {
+        "text": "He ___ vegetables for lunch.",
+        "options": [
+          "cook",
+          "cooks",
+          "cooking",
+          "cooked"
+        ],
+        "correct": 1,
+        "explanation": "Avec he, on ajoute -s. → He cooks."
+      },
+      {
+        "text": "They ___ coffee every day.",
+        "options": [
+          "drink",
+          "drinks",
+          "drinking",
+          "drank"
+        ],
+        "correct": 0,
+        "explanation": "Avec they, pas de -s. → They drink."
+      },
+      {
+        "text": "My mother ___ bread on Sundays.",
+        "options": [
+          "make",
+          "makes",
+          "making",
+          "made"
+        ],
+        "correct": 1,
+        "explanation": "Avec my mother (= she), on ajoute -s → makes."
+      },
+      {
+        "text": "We ___ fruit salad in summer.",
+        "options": [
+          "loves",
+          "love",
+          "loving",
+          "loved"
+        ],
+        "correct": 1,
+        "explanation": "Avec we, pas de -s. → We love."
+      },
+      {
+        "text": "The chef ___ a delicious soup.",
+        "options": [
+          "prepare",
+          "prepares",
+          "preparing",
+          "prepared"
+        ],
+        "correct": 1,
+        "explanation": "Avec the chef (= he), on ajoute -s → prepares."
+      },
+      {
+        "text": "You ___ too much sugar.",
+        "options": [
+          "eat",
+          "eats",
+          "eating",
+          "ate"
+        ],
+        "correct": 0,
+        "explanation": "Avec you, pas de -s. → You eat."
+      },
+      {
+        "text": "My sister ___ milk every morning.",
+        "options": [
+          "drink",
+          "drinks",
+          "drinking",
+          "drank"
+        ],
+        "correct": 1,
+        "explanation": "Avec my sister (= she), on ajoute -s → drinks."
+      },
+      {
+        "text": "The students ___ lunch at noon.",
+        "options": [
+          "has",
+          "have",
+          "having",
+          "had"
+        ],
+        "correct": 1,
+        "explanation": "Avec the students (= they), on utilise have."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 1,
+    "exerciseNum": 2,
+    "type": "qcm",
+    "title": "QCM – Sport",
+    "instructions": "Choisis la bonne forme du verbe au présent simple (forme affirmative).",
+    "questions": [
+      {
+        "text": "She ___ tennis every Saturday.",
+        "options": [
+          "play",
+          "plays",
+          "playing",
+          "played"
+        ],
+        "correct": 1,
+        "explanation": "Avec she, on ajoute -s → plays."
+      },
+      {
+        "text": "They ___ football after school.",
+        "options": [
+          "practices",
+          "practice",
+          "practicing",
+          "practiced"
+        ],
+        "correct": 1,
+        "explanation": "Avec they, pas de -s → practice."
+      },
+      {
+        "text": "He ___ to the gym every morning.",
+        "options": [
+          "go",
+          "goes",
+          "going",
+          "went"
+        ],
+        "correct": 1,
+        "explanation": "Avec he, go → goes."
+      },
+      {
+        "text": "I ___ swimming on weekends.",
+        "options": [
+          "love",
+          "loves",
+          "loving",
+          "loved"
+        ],
+        "correct": 0,
+        "explanation": "Avec I, pas de -s → love."
+      },
+      {
+        "text": "My brother ___ basketball very well.",
+        "options": [
+          "play",
+          "plays",
+          "playing",
+          "played"
+        ],
+        "correct": 1,
+        "explanation": "Avec my brother (= he), on ajoute -s → plays."
+      },
+      {
+        "text": "We ___ cycling in the park.",
+        "options": [
+          "enjoys",
+          "enjoy",
+          "enjoying",
+          "enjoyed"
+        ],
+        "correct": 1,
+        "explanation": "Avec we, pas de -s → enjoy."
+      },
+      {
+        "text": "The team ___ three times a week.",
+        "options": [
+          "train",
+          "trains",
+          "training",
+          "trained"
+        ],
+        "correct": 1,
+        "explanation": "Avec the team (= it), on ajoute -s → trains."
+      },
+      {
+        "text": "You ___ very fast!",
+        "options": [
+          "run",
+          "runs",
+          "running",
+          "ran"
+        ],
+        "correct": 0,
+        "explanation": "Avec you, pas de -s → run."
+      },
+      {
+        "text": "She ___ yoga every evening.",
+        "options": [
+          "do",
+          "does",
+          "doing",
+          "did"
+        ],
+        "correct": 1,
+        "explanation": "Avec she, do → does."
+      },
+      {
+        "text": "The children ___ in the pool.",
+        "options": [
+          "swim",
+          "swims",
+          "swimming",
+          "swam"
+        ],
+        "correct": 0,
+        "explanation": "Avec the children (= they), pas de -s → swim."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – Nourriture",
+    "instructions": "Complète avec la bonne forme du verbe entre parenthèses.",
+    "questions": [
+      {
+        "text": "My dad ___ (cook) dinner every night.",
+        "correct": "cooks",
+        "explanation": "My dad = he → cooks."
+      },
+      {
+        "text": "We ___ (prefer) pasta to rice.",
+        "correct": "prefer",
+        "explanation": "We → pas de -s → prefer."
+      },
+      {
+        "text": "She ___ (buy) vegetables at the market.",
+        "correct": "buys",
+        "explanation": "She → buy → buys."
+      },
+      {
+        "text": "The baker ___ (sell) fresh bread daily.",
+        "correct": "sells",
+        "explanation": "The baker = he → sells."
+      },
+      {
+        "text": "I ___ (enjoy) chocolate cake.",
+        "correct": "enjoy",
+        "explanation": "I → pas de -s → enjoy."
+      },
+      {
+        "text": "They ___ (mix) the ingredients carefully.",
+        "correct": "mix",
+        "explanation": "They → pas de -s → mix."
+      },
+      {
+        "text": "He ___ (carry) his lunch to work.",
+        "correct": "carries",
+        "explanation": "He + carry (consonne + y) → carries."
+      },
+      {
+        "text": "My parents ___ (grow) tomatoes in the garden.",
+        "correct": "grow",
+        "explanation": "My parents = they → pas de -s → grow."
+      },
+      {
+        "text": "The recipe ___ (need) three eggs.",
+        "correct": "needs",
+        "explanation": "The recipe = it → needs."
+      },
+      {
+        "text": "She ___ (try) new dishes every week.",
+        "correct": "tries",
+        "explanation": "She + try → tries (consonne + y → ies)."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 2,
+    "exerciseNum": 2,
+    "type": "fill",
+    "title": "Phrases à trous – Sport",
+    "instructions": "Complète avec la bonne forme du verbe entre parenthèses.",
+    "questions": [
+      {
+        "text": "He ___ (run) five kilometres every day.",
+        "correct": "runs",
+        "explanation": "He → runs."
+      },
+      {
+        "text": "They ___ (play) volleyball on Tuesdays.",
+        "correct": "play",
+        "explanation": "They → pas de -s → play."
+      },
+      {
+        "text": "She ___ (coach) the school team.",
+        "correct": "coaches",
+        "explanation": "She + coach → coaches (ch → ches)."
+      },
+      {
+        "text": "I ___ (watch) football matches on TV.",
+        "correct": "watch",
+        "explanation": "I → pas de -s → watch."
+      },
+      {
+        "text": "The athletes ___ (train) very hard.",
+        "correct": "train",
+        "explanation": "The athletes = they → pas de -s → train."
+      },
+      {
+        "text": "My friend ___ (cycle) to school.",
+        "correct": "cycles",
+        "explanation": "My friend = he/she → cycles."
+      },
+      {
+        "text": "We ___ (enjoy) hiking in the mountains.",
+        "correct": "enjoy",
+        "explanation": "We → pas de -s → enjoy."
+      },
+      {
+        "text": "He ___ (push) himself to be better.",
+        "correct": "pushes",
+        "explanation": "He + push → pushes (sh → shes)."
+      },
+      {
+        "text": "The club ___ (organise) competitions.",
+        "correct": "organises",
+        "explanation": "The club = it → organises."
+      },
+      {
+        "text": "She ___ (finish) the race first.",
+        "correct": "finishes",
+        "explanation": "She + finish → finishes."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – Nourriture",
+    "instructions": "Remets les mots dans le bon ordre pour former une phrase correcte. Clique sur les mots dans l'ordre.",
+    "questions": [
+      {
+        "words": [
+          "every",
+          "eats",
+          "She",
+          "morning",
+          "an",
+          "apple"
+        ],
+        "correct": "She eats an apple every morning.",
+        "explanation": "Sujet + verbe(-s) + COD + complément de temps."
+      },
+      {
+        "words": [
+          "loves",
+          "chocolate",
+          "My",
+          "sister",
+          "dark"
+        ],
+        "correct": "My sister loves dark chocolate.",
+        "explanation": "Sujet + verbe(-s) + adjectif + COD."
+      },
+      {
+        "words": [
+          "We",
+          "vegetables",
+          "fresh",
+          "buy",
+          "market",
+          "the",
+          "at"
+        ],
+        "correct": "We buy fresh vegetables at the market.",
+        "explanation": "Sujet + verbe + adjectif + COD + lieu."
+      },
+      {
+        "words": [
+          "cooks",
+          "dinner",
+          "dad",
+          "evening",
+          "every",
+          "My"
+        ],
+        "correct": "My dad cooks dinner every evening.",
+        "explanation": "Sujet + verbe(-s) + COD + temps."
+      },
+      {
+        "words": [
+          "They",
+          "in",
+          "a",
+          "restaurant",
+          "eat",
+          "Sundays",
+          "on"
+        ],
+        "correct": "They eat in a restaurant on Sundays.",
+        "explanation": "Sujet + verbe + lieu + temps."
+      },
+      {
+        "words": [
+          "He",
+          "coffee",
+          "drinks",
+          "morning",
+          "every"
+        ],
+        "correct": "He drinks coffee every morning.",
+        "explanation": "Sujet + verbe(-s) + COD + temps."
+      },
+      {
+        "words": [
+          "The",
+          "chef",
+          "prepares",
+          "delicious",
+          "a",
+          "meal"
+        ],
+        "correct": "The chef prepares a delicious meal.",
+        "explanation": "Sujet + verbe(-s) + déterminant + adjectif + COD."
+      },
+      {
+        "words": [
+          "bakes",
+          "bread",
+          "mother",
+          "My",
+          "Sundays",
+          "on"
+        ],
+        "correct": "My mother bakes bread on Sundays.",
+        "explanation": "Sujet + verbe(-s) + COD + temps."
+      },
+      {
+        "words": [
+          "I",
+          "for",
+          "like",
+          "breakfast",
+          "eggs"
+        ],
+        "correct": "I like eggs for breakfast.",
+        "explanation": "Sujet + verbe + COD + complément."
+      },
+      {
+        "words": [
+          "drinks",
+          "juice",
+          "orange",
+          "every",
+          "She",
+          "day"
+        ],
+        "correct": "She drinks orange juice every day.",
+        "explanation": "Sujet + verbe(-s) + adjectif + COD + temps."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 3,
+    "exerciseNum": 2,
+    "type": "order",
+    "title": "Dans l'ordre – Sport",
+    "instructions": "Remets les mots dans le bon ordre. Clique sur les mots dans l'ordre.",
+    "questions": [
+      {
+        "words": [
+          "She",
+          "every",
+          "plays",
+          "Saturday",
+          "tennis"
+        ],
+        "correct": "She plays tennis every Saturday.",
+        "explanation": "Sujet + verbe(-s) + COD + temps."
+      },
+      {
+        "words": [
+          "runs",
+          "kilometres",
+          "He",
+          "five",
+          "day",
+          "every"
+        ],
+        "correct": "He runs five kilometres every day.",
+        "explanation": "Sujet + verbe(-s) + COD + temps."
+      },
+      {
+        "words": [
+          "enjoy",
+          "in",
+          "cycling",
+          "We",
+          "park",
+          "the"
+        ],
+        "correct": "We enjoy cycling in the park.",
+        "explanation": "Sujet + verbe + gérondif + lieu."
+      },
+      {
+        "words": [
+          "trains",
+          "team",
+          "The",
+          "week",
+          "a",
+          "times",
+          "three"
+        ],
+        "correct": "The team trains three times a week.",
+        "explanation": "Sujet + verbe(-s) + fréquence."
+      },
+      {
+        "words": [
+          "I",
+          "the",
+          "love",
+          "gym",
+          "to",
+          "going"
+        ],
+        "correct": "I love going to the gym.",
+        "explanation": "Sujet + verbe + gérondif + complément."
+      },
+      {
+        "words": [
+          "swims",
+          "My",
+          "the",
+          "brother",
+          "pool",
+          "in"
+        ],
+        "correct": "My brother swims in the pool.",
+        "explanation": "Sujet + verbe(-s) + lieu."
+      },
+      {
+        "words": [
+          "They",
+          "school",
+          "football",
+          "after",
+          "play"
+        ],
+        "correct": "They play football after school.",
+        "explanation": "Sujet + verbe + COD + temps."
+      },
+      {
+        "words": [
+          "does",
+          "yoga",
+          "She",
+          "evening",
+          "every"
+        ],
+        "correct": "She does yoga every evening.",
+        "explanation": "Sujet + verbe(-s irrégulier) + COD + temps."
+      },
+      {
+        "words": [
+          "wins",
+          "competition",
+          "He",
+          "every"
+        ],
+        "correct": "He wins every competition.",
+        "explanation": "Sujet + verbe(-s) + déterminant + COD."
+      },
+      {
+        "words": [
+          "The",
+          "coach",
+          "hard",
+          "works",
+          "very"
+        ],
+        "correct": "The coach works very hard.",
+        "explanation": "Sujet + verbe(-s) + intensif + adverbe."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – Nourriture",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She eat an apple every morning.",
+        "isCorrect": false,
+        "correction": "She eats an apple every morning.",
+        "explanation": "Avec she/he/it, on ajoute -s : eat → eats."
+      },
+      {
+        "text": "My dad cooks dinner every night.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! My dad = he → cooks."
+      },
+      {
+        "text": "They drinks coffee every day.",
+        "isCorrect": false,
+        "correction": "They drink coffee every day.",
+        "explanation": "Avec they, pas de -s → drink."
+      },
+      {
+        "text": "He buys vegetables at the market.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → buys."
+      },
+      {
+        "text": "I loves chocolate cake.",
+        "isCorrect": false,
+        "correction": "I love chocolate cake.",
+        "explanation": "Avec I, on n'ajoute pas de -s → love."
+      },
+      {
+        "text": "The baker sell fresh bread.",
+        "isCorrect": false,
+        "correction": "The baker sells fresh bread.",
+        "explanation": "The baker = he → sells."
+      },
+      {
+        "text": "We enjoy pasta very much.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! We → enjoy."
+      },
+      {
+        "text": "She tries new recipes every week.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She + try → tries."
+      },
+      {
+        "text": "My sister carry her lunch to school.",
+        "isCorrect": false,
+        "correction": "My sister carries her lunch to school.",
+        "explanation": "My sister = she + carry → carries."
+      },
+      {
+        "text": "The chef prepares a delicious meal.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The chef = he → prepares."
+      }
+    ]
+  },
+  {
+    "themeId": 1,
+    "themeName": "Présent simple affirmatif",
+    "themeIcon": "✅",
+    "themeDesc": "Nourriture & Sport",
+    "level": 4,
+    "exerciseNum": 2,
+    "type": "error",
+    "title": "Trouve l'erreur – Sport",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She plays tennis every Saturday.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She → plays."
+      },
+      {
+        "text": "They trains every morning.",
+        "isCorrect": false,
+        "correction": "They train every morning.",
+        "explanation": "Avec they, pas de -s → train."
+      },
+      {
+        "text": "He go to the gym every day.",
+        "isCorrect": false,
+        "correction": "He goes to the gym every day.",
+        "explanation": "He + go → goes."
+      },
+      {
+        "text": "I love swimming.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! I → love."
+      },
+      {
+        "text": "The team trains three times a week.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The team = it → trains."
+      },
+      {
+        "text": "My brother play basketball very well.",
+        "isCorrect": false,
+        "correction": "My brother plays basketball very well.",
+        "explanation": "My brother = he → plays."
+      },
+      {
+        "text": "We enjoys cycling.",
+        "isCorrect": false,
+        "correction": "We enjoy cycling.",
+        "explanation": "Avec we, pas de -s → enjoy."
+      },
+      {
+        "text": "She finishes the race first.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She + finish → finishes."
+      },
+      {
+        "text": "He pushes himself to be better.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He + push → pushes."
+      },
+      {
+        "text": "You runs very fast.",
+        "isCorrect": false,
+        "correction": "You run very fast.",
+        "explanation": "Avec you, pas de -s → run."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – La cuisine",
+    "instructions": "Choisis la bonne forme négative du présent simple.",
+    "questions": [
+      {
+        "text": "She ___ fish.",
+        "options": [
+          "don't eat",
+          "doesn't eat",
+          "not eat",
+          "doesn't eats"
+        ],
+        "correct": 1,
+        "explanation": "She → doesn't + base verbale (eat)."
+      },
+      {
+        "text": "I ___ how to bake bread.",
+        "options": [
+          "doesn't know",
+          "don't knows",
+          "don't know",
+          "not know"
+        ],
+        "correct": 2,
+        "explanation": "I → don't + base verbale → don't know."
+      },
+      {
+        "text": "They ___ spicy food.",
+        "options": [
+          "doesn't like",
+          "don't likes",
+          "don't like",
+          "not like"
+        ],
+        "correct": 2,
+        "explanation": "They → don't + base verbale → don't like."
+      },
+      {
+        "text": "He ___ breakfast.",
+        "options": [
+          "don't skip",
+          "doesn't skips",
+          "doesn't skip",
+          "not skips"
+        ],
+        "correct": 2,
+        "explanation": "He → doesn't + base verbale → doesn't skip."
+      },
+      {
+        "text": "We ___ meat in this house.",
+        "options": [
+          "doesn't cook",
+          "don't cooks",
+          "don't cook",
+          "not cook"
+        ],
+        "correct": 2,
+        "explanation": "We → don't + base verbale → don't cook."
+      },
+      {
+        "text": "My sister ___ dairy products.",
+        "options": [
+          "doesn't eat",
+          "don't eat",
+          "not eat",
+          "doesn't eats"
+        ],
+        "correct": 0,
+        "explanation": "My sister = she → doesn't eat."
+      },
+      {
+        "text": "You ___ enough vegetables.",
+        "options": [
+          "doesn't eat",
+          "don't eats",
+          "don't eat",
+          "not eat"
+        ],
+        "correct": 2,
+        "explanation": "You → don't + base verbale → don't eat."
+      },
+      {
+        "text": "The chef ___ fast food.",
+        "options": [
+          "don't serve",
+          "doesn't serves",
+          "doesn't serve",
+          "not serve"
+        ],
+        "correct": 2,
+        "explanation": "The chef = he → doesn't serve."
+      },
+      {
+        "text": "My parents ___ sugar in their coffee.",
+        "options": [
+          "doesn't use",
+          "don't uses",
+          "don't use",
+          "not use"
+        ],
+        "correct": 2,
+        "explanation": "My parents = they → don't use."
+      },
+      {
+        "text": "She ___ the recipe by heart.",
+        "options": [
+          "don't know",
+          "doesn't knows",
+          "doesn't know",
+          "not know"
+        ],
+        "correct": 2,
+        "explanation": "She → doesn't + base verbale → doesn't know."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 1,
+    "exerciseNum": 2,
+    "type": "qcm",
+    "title": "QCM – Le cinéma",
+    "instructions": "Choisis la bonne forme négative du présent simple.",
+    "questions": [
+      {
+        "text": "I ___ horror films.",
+        "options": [
+          "doesn't like",
+          "don't likes",
+          "don't like",
+          "not like"
+        ],
+        "correct": 2,
+        "explanation": "I → don't like."
+      },
+      {
+        "text": "She ___ to the cinema often.",
+        "options": [
+          "don't go",
+          "doesn't goes",
+          "doesn't go",
+          "not go"
+        ],
+        "correct": 2,
+        "explanation": "She → doesn't go."
+      },
+      {
+        "text": "They ___ the actors' names.",
+        "options": [
+          "don't know",
+          "doesn't know",
+          "not know",
+          "don't knows"
+        ],
+        "correct": 0,
+        "explanation": "They → don't know."
+      },
+      {
+        "text": "He ___ subtitles.",
+        "options": [
+          "don't use",
+          "doesn't uses",
+          "doesn't use",
+          "not use"
+        ],
+        "correct": 2,
+        "explanation": "He → doesn't use."
+      },
+      {
+        "text": "We ___ popcorn during films.",
+        "options": [
+          "don't eat",
+          "doesn't eat",
+          "not eat",
+          "don't eats"
+        ],
+        "correct": 0,
+        "explanation": "We → don't eat."
+      },
+      {
+        "text": "My friend ___ romantic movies.",
+        "options": [
+          "doesn't watch",
+          "don't watch",
+          "not watch",
+          "doesn't watches"
+        ],
+        "correct": 0,
+        "explanation": "My friend = he/she → doesn't watch."
+      },
+      {
+        "text": "You ___ this film yet.",
+        "options": [
+          "doesn't know",
+          "don't knows",
+          "don't know",
+          "not know"
+        ],
+        "correct": 2,
+        "explanation": "You → don't know."
+      },
+      {
+        "text": "The cinema ___ animated films.",
+        "options": [
+          "don't show",
+          "doesn't shows",
+          "doesn't show",
+          "not show"
+        ],
+        "correct": 2,
+        "explanation": "The cinema = it → doesn't show."
+      },
+      {
+        "text": "She ___ the end of the film.",
+        "options": [
+          "doesn't remember",
+          "don't remember",
+          "not remember",
+          "doesn't remembers"
+        ],
+        "correct": 0,
+        "explanation": "She → doesn't remember."
+      },
+      {
+        "text": "I ___ violent scenes.",
+        "options": [
+          "doesn't enjoy",
+          "don't enjoys",
+          "don't enjoy",
+          "not enjoy"
+        ],
+        "correct": 2,
+        "explanation": "I → don't enjoy."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – La cuisine",
+    "instructions": "Complète avec don't ou doesn't + la base verbale.",
+    "questions": [
+      {
+        "text": "My brother ___ (eat) vegetables.",
+        "correct": "doesn't eat",
+        "explanation": "My brother = he → doesn't eat."
+      },
+      {
+        "text": "They ___ (like) salty food.",
+        "correct": "don't like",
+        "explanation": "They → don't like."
+      },
+      {
+        "text": "She ___ (know) how to cook.",
+        "correct": "doesn't know",
+        "explanation": "She → doesn't know."
+      },
+      {
+        "text": "I ___ (use) salt in my meals.",
+        "correct": "don't use",
+        "explanation": "I → don't use."
+      },
+      {
+        "text": "The recipe ___ (need) flour.",
+        "correct": "doesn't need",
+        "explanation": "The recipe = it → doesn't need."
+      },
+      {
+        "text": "We ___ (eat) meat on Mondays.",
+        "correct": "don't eat",
+        "explanation": "We → don't eat."
+      },
+      {
+        "text": "He ___ (buy) his lunch at school.",
+        "correct": "doesn't buy",
+        "explanation": "He → doesn't buy."
+      },
+      {
+        "text": "You ___ (add) enough spices.",
+        "correct": "don't add",
+        "explanation": "You → don't add."
+      },
+      {
+        "text": "My parents ___ (cook) on weekends.",
+        "correct": "don't cook",
+        "explanation": "My parents = they → don't cook."
+      },
+      {
+        "text": "She ___ (follow) the recipe.",
+        "correct": "doesn't follow",
+        "explanation": "She → doesn't follow."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 2,
+    "exerciseNum": 2,
+    "type": "fill",
+    "title": "Phrases à trous – Le cinéma",
+    "instructions": "Complète avec don't ou doesn't + le verbe.",
+    "questions": [
+      {
+        "text": "He ___ (watch) films in English.",
+        "correct": "doesn't watch",
+        "explanation": "He → doesn't watch."
+      },
+      {
+        "text": "I ___ (like) action films.",
+        "correct": "don't like",
+        "explanation": "I → don't like."
+      },
+      {
+        "text": "They ___ (go) to the cinema on weekdays.",
+        "correct": "don't go",
+        "explanation": "They → don't go."
+      },
+      {
+        "text": "She ___ (understand) the plot.",
+        "correct": "doesn't understand",
+        "explanation": "She → doesn't understand."
+      },
+      {
+        "text": "We ___ (buy) popcorn every time.",
+        "correct": "don't buy",
+        "explanation": "We → don't buy."
+      },
+      {
+        "text": "My sister ___ (enjoy) science fiction.",
+        "correct": "doesn't enjoy",
+        "explanation": "My sister = she → doesn't enjoy."
+      },
+      {
+        "text": "You ___ (remember) the actor's name.",
+        "correct": "don't remember",
+        "explanation": "You → don't remember."
+      },
+      {
+        "text": "The cinema ___ (open) on Mondays.",
+        "correct": "doesn't open",
+        "explanation": "The cinema = it → doesn't open."
+      },
+      {
+        "text": "He ___ (read) film reviews.",
+        "correct": "doesn't read",
+        "explanation": "He → doesn't read."
+      },
+      {
+        "text": "I ___ (miss) a good film.",
+        "correct": "don't miss",
+        "explanation": "I → don't miss."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – La cuisine",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "My",
+          "brother",
+          "eat",
+          "doesn't",
+          "vegetables"
+        ],
+        "correct": "My brother doesn't eat vegetables.",
+        "explanation": "Sujet + doesn't + base verbale + COD."
+      },
+      {
+        "words": [
+          "don't",
+          "I",
+          "like",
+          "food",
+          "spicy"
+        ],
+        "correct": "I don't like spicy food.",
+        "explanation": "I + don't + verbe + adjectif + COD."
+      },
+      {
+        "words": [
+          "She",
+          "use",
+          "doesn't",
+          "salt"
+        ],
+        "correct": "She doesn't use salt.",
+        "explanation": "She + doesn't + base verbale + COD."
+      },
+      {
+        "words": [
+          "cook",
+          "They",
+          "meat",
+          "don't"
+        ],
+        "correct": "They don't cook meat.",
+        "explanation": "They + don't + base verbale + COD."
+      },
+      {
+        "words": [
+          "doesn't",
+          "The",
+          "recipe",
+          "flour",
+          "need"
+        ],
+        "correct": "The recipe doesn't need flour.",
+        "explanation": "Sujet + doesn't + base verbale + COD."
+      },
+      {
+        "words": [
+          "We",
+          "fresh",
+          "buy",
+          "don't",
+          "bread"
+        ],
+        "correct": "We don't buy fresh bread.",
+        "explanation": "We + don't + base verbale + adjectif + COD."
+      },
+      {
+        "words": [
+          "He",
+          "breakfast",
+          "skip",
+          "doesn't"
+        ],
+        "correct": "He doesn't skip breakfast.",
+        "explanation": "He + doesn't + base verbale + COD."
+      },
+      {
+        "words": [
+          "You",
+          "enough",
+          "add",
+          "don't",
+          "spices"
+        ],
+        "correct": "You don't add enough spices.",
+        "explanation": "You + don't + verbe + adverbe + COD."
+      },
+      {
+        "words": [
+          "doesn't",
+          "My",
+          "mum",
+          "recipe",
+          "follow",
+          "the"
+        ],
+        "correct": "My mum doesn't follow the recipe.",
+        "explanation": "Sujet + doesn't + base verbale + déterminant + COD."
+      },
+      {
+        "words": [
+          "I",
+          "know",
+          "how",
+          "don't",
+          "to",
+          "cook"
+        ],
+        "correct": "I don't know how to cook.",
+        "explanation": "I + don't + know + how to + verbe."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 3,
+    "exerciseNum": 2,
+    "type": "order",
+    "title": "Dans l'ordre – Le cinéma",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "I",
+          "horror",
+          "don't",
+          "films",
+          "like"
+        ],
+        "correct": "I don't like horror films.",
+        "explanation": "I + don't + verbe + adjectif + COD."
+      },
+      {
+        "words": [
+          "She",
+          "to",
+          "go",
+          "cinema",
+          "doesn't",
+          "the",
+          "often"
+        ],
+        "correct": "She doesn't go to the cinema often.",
+        "explanation": "She + doesn't + aller + lieu + adverbe."
+      },
+      {
+        "words": [
+          "don't",
+          "They",
+          "the",
+          "actors",
+          "know"
+        ],
+        "correct": "They don't know the actors.",
+        "explanation": "They + don't + verbe + déterminant + COD."
+      },
+      {
+        "words": [
+          "doesn't",
+          "He",
+          "subtitles",
+          "use"
+        ],
+        "correct": "He doesn't use subtitles.",
+        "explanation": "He + doesn't + base verbale + COD."
+      },
+      {
+        "words": [
+          "We",
+          "popcorn",
+          "buy",
+          "don't"
+        ],
+        "correct": "We don't buy popcorn.",
+        "explanation": "We + don't + base verbale + COD."
+      },
+      {
+        "words": [
+          "My",
+          "friend",
+          "romantic",
+          "watch",
+          "movies",
+          "doesn't"
+        ],
+        "correct": "My friend doesn't watch romantic movies.",
+        "explanation": "Sujet + doesn't + verbe + adjectif + COD."
+      },
+      {
+        "words": [
+          "cinema",
+          "doesn't",
+          "The",
+          "on",
+          "open",
+          "Mondays"
+        ],
+        "correct": "The cinema doesn't open on Mondays.",
+        "explanation": "Sujet + doesn't + verbe + temps."
+      },
+      {
+        "words": [
+          "remember",
+          "She",
+          "end",
+          "the",
+          "doesn't",
+          "of",
+          "film",
+          "the"
+        ],
+        "correct": "She doesn't remember the end of the film.",
+        "explanation": "She + doesn't + verbe + COD complexe."
+      },
+      {
+        "words": [
+          "I",
+          "enjoy",
+          "don't",
+          "violent",
+          "scenes"
+        ],
+        "correct": "I don't enjoy violent scenes.",
+        "explanation": "I + don't + verbe + adjectif + COD."
+      },
+      {
+        "words": [
+          "He",
+          "film",
+          "reviews",
+          "read",
+          "doesn't"
+        ],
+        "correct": "He doesn't read film reviews.",
+        "explanation": "He + doesn't + base verbale + COD."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – La cuisine",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She don't eat fish.",
+        "isCorrect": false,
+        "correction": "She doesn't eat fish.",
+        "explanation": "Avec she, on utilise doesn't (pas don't)."
+      },
+      {
+        "text": "I don't know how to bake bread.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! I → don't + base verbale."
+      },
+      {
+        "text": "They doesn't like spicy food.",
+        "isCorrect": false,
+        "correction": "They don't like spicy food.",
+        "explanation": "Avec they, on utilise don't (pas doesn't)."
+      },
+      {
+        "text": "He doesn't skip breakfast.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → doesn't + base verbale."
+      },
+      {
+        "text": "We doesn't cook meat.",
+        "isCorrect": false,
+        "correction": "We don't cook meat.",
+        "explanation": "Avec we, on utilise don't (pas doesn't)."
+      },
+      {
+        "text": "My sister doesn't eat dairy products.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! My sister = she → doesn't eat."
+      },
+      {
+        "text": "You don't add enough spices.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → don't + base verbale."
+      },
+      {
+        "text": "The chef doesn't serves fast food.",
+        "isCorrect": false,
+        "correction": "The chef doesn't serve fast food.",
+        "explanation": "Après doesn't, base verbale sans -s → serve."
+      },
+      {
+        "text": "My parents don't use sugar.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! My parents = they → don't use."
+      },
+      {
+        "text": "She doesn't knows the recipe.",
+        "isCorrect": false,
+        "correction": "She doesn't know the recipe.",
+        "explanation": "Après doesn't, la base verbale ne prend pas de -s → know."
+      }
+    ]
+  },
+  {
+    "themeId": 2,
+    "themeName": "Présent simple négatif",
+    "themeIcon": "🚫",
+    "themeDesc": "Cuisine & Cinéma",
+    "level": 4,
+    "exerciseNum": 2,
+    "type": "error",
+    "title": "Trouve l'erreur – Le cinéma",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "I don't like horror films.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! I → don't like."
+      },
+      {
+        "text": "She doesn't go to the cinema often.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She → doesn't go."
+      },
+      {
+        "text": "They don't knows the actors.",
+        "isCorrect": false,
+        "correction": "They don't know the actors.",
+        "explanation": "Après don't, la base verbale ne prend pas de -s → know."
+      },
+      {
+        "text": "He don't use subtitles.",
+        "isCorrect": false,
+        "correction": "He doesn't use subtitles.",
+        "explanation": "Avec he, on utilise doesn't (pas don't)."
+      },
+      {
+        "text": "We don't eat popcorn.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! We → don't eat."
+      },
+      {
+        "text": "My friend doesn't watches romantic movies.",
+        "isCorrect": false,
+        "correction": "My friend doesn't watch romantic movies.",
+        "explanation": "Après doesn't, base verbale sans -s → watch."
+      },
+      {
+        "text": "The cinema doesn't open on Mondays.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The cinema = it → doesn't open."
+      },
+      {
+        "text": "She don't remember the end.",
+        "isCorrect": false,
+        "correction": "She doesn't remember the end.",
+        "explanation": "Avec she, on utilise doesn't (pas don't)."
+      },
+      {
+        "text": "I doesn't enjoy violent scenes.",
+        "isCorrect": false,
+        "correction": "I don't enjoy violent scenes.",
+        "explanation": "Avec I, on utilise don't (pas doesn't)."
+      },
+      {
+        "text": "He doesn't read film reviews.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → doesn't read."
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – Les loisirs",
+    "instructions": "Choisis la bonne forme interrogative du présent simple.",
+    "questions": [
+      {
+        "text": "___ she play the guitar?",
+        "options": [
+          "Do",
+          "Does",
+          "Is",
+          "Are"
+        ],
+        "correct": 1,
+        "explanation": "She → Does she play? (Does + sujet + base verbale)."
+      },
+      {
+        "text": "___ they go to concerts?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "They → Do they go?"
+      },
+      {
+        "text": "___ he read books?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "He → Does he read?"
+      },
+      {
+        "text": "___ you like painting?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "You → Do you like?"
+      },
+      {
+        "text": "___ your friends play video games?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "Your friends = they → Do they play?"
+      },
+      {
+        "text": "___ she watch TV every evening?",
+        "options": [
+          "Do",
+          "Are",
+          "Does",
+          "Is"
+        ],
+        "correct": 2,
+        "explanation": "She → Does she watch?"
+      },
+      {
+        "text": "___ I need a ticket?",
+        "options": [
+          "Does",
+          "Is",
+          "Are",
+          "Do"
+        ],
+        "correct": 3,
+        "explanation": "I → Do I need?"
+      },
+      {
+        "text": "___ the museum open on Sundays?",
+        "options": [
+          "Do",
+          "Are",
+          "Is",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "The museum = it → Does it open?"
+      },
+      {
+        "text": "___ we need to book in advance?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "We → Do we need?"
+      },
+      {
+        "text": "___ he enjoy hiking?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "He → Does he enjoy?"
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 1,
+    "exerciseNum": 2,
+    "type": "qcm",
+    "title": "QCM – Les voyages",
+    "instructions": "Choisis la bonne forme interrogative du présent simple.",
+    "questions": [
+      {
+        "text": "___ she travel alone?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "She → Does she travel?"
+      },
+      {
+        "text": "___ they visit museums?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "They → Do they visit?"
+      },
+      {
+        "text": "___ he speak English?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "He → Does he speak?"
+      },
+      {
+        "text": "___ you have a passport?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "You → Do you have?"
+      },
+      {
+        "text": "___ the flight take long?",
+        "options": [
+          "Do",
+          "Are",
+          "Is",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "The flight = it → Does it take?"
+      },
+      {
+        "text": "___ we need a visa?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "We → Do we need?"
+      },
+      {
+        "text": "___ she book hotels online?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "She → Does she book?"
+      },
+      {
+        "text": "___ they speak French?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correct": 2,
+        "explanation": "They → Do they speak?"
+      },
+      {
+        "text": "___ I need to exchange money?",
+        "options": [
+          "Does",
+          "Is",
+          "Are",
+          "Do"
+        ],
+        "correct": 3,
+        "explanation": "I → Do I need?"
+      },
+      {
+        "text": "___ he prefer camping or hotels?",
+        "options": [
+          "Do",
+          "Is",
+          "Are",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "He → Does he prefer?"
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – Les loisirs",
+    "instructions": "Complète avec Do ou Does.",
+    "questions": [
+      {
+        "text": "___ she play tennis on weekends?",
+        "correct": "Does",
+        "explanation": "She → Does (3e personne du singulier)."
+      },
+      {
+        "text": "___ they go to the cinema often?",
+        "correct": "Do",
+        "explanation": "They → Do (pluriel)."
+      },
+      {
+        "text": "___ you like reading?",
+        "correct": "Do",
+        "explanation": "You → Do."
+      },
+      {
+        "text": "___ he collect stamps?",
+        "correct": "Does",
+        "explanation": "He → Does."
+      },
+      {
+        "text": "___ we need a membership card?",
+        "correct": "Do",
+        "explanation": "We → Do."
+      },
+      {
+        "text": "___ the club open on Saturdays?",
+        "correct": "Does",
+        "explanation": "The club = it → Does."
+      },
+      {
+        "text": "___ I have to register?",
+        "correct": "Do",
+        "explanation": "I → Do."
+      },
+      {
+        "text": "___ your sister paint?",
+        "correct": "Does",
+        "explanation": "Your sister = she → Does."
+      },
+      {
+        "text": "___ they enjoy dancing?",
+        "correct": "Do",
+        "explanation": "They → Do."
+      },
+      {
+        "text": "___ he play an instrument?",
+        "correct": "Does",
+        "explanation": "He → Does."
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 2,
+    "exerciseNum": 2,
+    "type": "fill",
+    "title": "Phrases à trous – Les voyages",
+    "instructions": "Complète avec Do ou Does.",
+    "questions": [
+      {
+        "text": "___ she travel by train or by plane?",
+        "correct": "Does",
+        "explanation": "She → Does."
+      },
+      {
+        "text": "___ they visit new countries every year?",
+        "correct": "Do",
+        "explanation": "They → Do."
+      },
+      {
+        "text": "___ he speak the local language?",
+        "correct": "Does",
+        "explanation": "He → Does."
+      },
+      {
+        "text": "___ you have travel insurance?",
+        "correct": "Do",
+        "explanation": "You → Do."
+      },
+      {
+        "text": "___ the plane arrive on time?",
+        "correct": "Does",
+        "explanation": "The plane = it → Does."
+      },
+      {
+        "text": "___ we need to book in advance?",
+        "correct": "Do",
+        "explanation": "We → Do."
+      },
+      {
+        "text": "___ she prefer the mountains or the beach?",
+        "correct": "Does",
+        "explanation": "She → Does."
+      },
+      {
+        "text": "___ I need a vaccination?",
+        "correct": "Do",
+        "explanation": "I → Do."
+      },
+      {
+        "text": "___ they travel with children?",
+        "correct": "Do",
+        "explanation": "They → Do."
+      },
+      {
+        "text": "___ he carry a lot of luggage?",
+        "correct": "Does",
+        "explanation": "He → Does."
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – Les loisirs",
+    "instructions": "Remets les mots dans le bon ordre pour former une question.",
+    "questions": [
+      {
+        "words": [
+          "she",
+          "play",
+          "Does",
+          "guitar",
+          "the"
+        ],
+        "correct": "Does she play the guitar?",
+        "explanation": "Does + sujet + base verbale + COD + ?"
+      },
+      {
+        "words": [
+          "they",
+          "go",
+          "Do",
+          "concerts",
+          "to"
+        ],
+        "correct": "Do they go to concerts?",
+        "explanation": "Do + sujet + verbe + complément + ?"
+      },
+      {
+        "words": [
+          "he",
+          "books",
+          "Does",
+          "read"
+        ],
+        "correct": "Does he read books?",
+        "explanation": "Does + sujet + base verbale + COD + ?"
+      },
+      {
+        "words": [
+          "you",
+          "painting",
+          "Do",
+          "like"
+        ],
+        "correct": "Do you like painting?",
+        "explanation": "Do + sujet + verbe + gérondif + ?"
+      },
+      {
+        "words": [
+          "the",
+          "open",
+          "museum",
+          "Does",
+          "Sundays",
+          "on"
+        ],
+        "correct": "Does the museum open on Sundays?",
+        "explanation": "Does + sujet + verbe + temps + ?"
+      },
+      {
+        "words": [
+          "we",
+          "to",
+          "Do",
+          "in",
+          "book",
+          "advance",
+          "need"
+        ],
+        "correct": "Do we need to book in advance?",
+        "explanation": "Do + sujet + verbe + infinitif + complément + ?"
+      },
+      {
+        "words": [
+          "she",
+          "evening",
+          "watch",
+          "Does",
+          "TV",
+          "every"
+        ],
+        "correct": "Does she watch TV every evening?",
+        "explanation": "Does + sujet + verbe + COD + temps + ?"
+      },
+      {
+        "words": [
+          "Do",
+          "friends",
+          "video",
+          "your",
+          "games",
+          "play"
+        ],
+        "correct": "Do your friends play video games?",
+        "explanation": "Do + sujet + verbe + COD + ?"
+      },
+      {
+        "words": [
+          "he",
+          "hiking",
+          "enjoy",
+          "Does"
+        ],
+        "correct": "Does he enjoy hiking?",
+        "explanation": "Does + sujet + verbe + gérondif + ?"
+      },
+      {
+        "words": [
+          "I",
+          "ticket",
+          "Do",
+          "a",
+          "need"
+        ],
+        "correct": "Do I need a ticket?",
+        "explanation": "Do + sujet + verbe + déterminant + COD + ?"
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 3,
+    "exerciseNum": 2,
+    "type": "order",
+    "title": "Dans l'ordre – Les voyages",
+    "instructions": "Remets les mots dans le bon ordre pour former une question.",
+    "questions": [
+      {
+        "words": [
+          "she",
+          "travel",
+          "Does",
+          "alone"
+        ],
+        "correct": "Does she travel alone?",
+        "explanation": "Does + sujet + verbe + adverbe + ?"
+      },
+      {
+        "words": [
+          "they",
+          "museums",
+          "visit",
+          "Do"
+        ],
+        "correct": "Do they visit museums?",
+        "explanation": "Do + sujet + verbe + COD + ?"
+      },
+      {
+        "words": [
+          "he",
+          "English",
+          "speak",
+          "Does"
+        ],
+        "correct": "Does he speak English?",
+        "explanation": "Does + sujet + verbe + COD + ?"
+      },
+      {
+        "words": [
+          "you",
+          "passport",
+          "a",
+          "Do",
+          "have"
+        ],
+        "correct": "Do you have a passport?",
+        "explanation": "Do + sujet + verbe + déterminant + COD + ?"
+      },
+      {
+        "words": [
+          "the",
+          "long",
+          "flight",
+          "Does",
+          "take"
+        ],
+        "correct": "Does the flight take long?",
+        "explanation": "Does + sujet + verbe + adverbe + ?"
+      },
+      {
+        "words": [
+          "we",
+          "visa",
+          "a",
+          "need",
+          "Do"
+        ],
+        "correct": "Do we need a visa?",
+        "explanation": "Do + sujet + verbe + déterminant + COD + ?"
+      },
+      {
+        "words": [
+          "she",
+          "hotels",
+          "Does",
+          "online",
+          "book"
+        ],
+        "correct": "Does she book hotels online?",
+        "explanation": "Does + sujet + verbe + COD + adverbe + ?"
+      },
+      {
+        "words": [
+          "they",
+          "French",
+          "speak",
+          "Do"
+        ],
+        "correct": "Do they speak French?",
+        "explanation": "Do + sujet + verbe + COD + ?"
+      },
+      {
+        "words": [
+          "I",
+          "exchange",
+          "need",
+          "Do",
+          "to",
+          "money"
+        ],
+        "correct": "Do I need to exchange money?",
+        "explanation": "Do + sujet + verbe + infinitif + COD + ?"
+      },
+      {
+        "words": [
+          "he",
+          "camping",
+          "prefer",
+          "Does",
+          "or",
+          "hotels"
+        ],
+        "correct": "Does he prefer camping or hotels?",
+        "explanation": "Does + sujet + verbe + COD1 + ou + COD2 + ?"
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – Les loisirs",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "Does she plays the guitar?",
+        "isCorrect": false,
+        "correction": "Does she play the guitar?",
+        "explanation": "Après Does, on utilise la base verbale (sans -s) → play."
+      },
+      {
+        "text": "Do they go to concerts?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! They → Do they go?"
+      },
+      {
+        "text": "Do he read books?",
+        "isCorrect": false,
+        "correction": "Does he read books?",
+        "explanation": "Avec he, on utilise Does (pas Do)."
+      },
+      {
+        "text": "Does you like painting?",
+        "isCorrect": false,
+        "correction": "Do you like painting?",
+        "explanation": "Avec you, on utilise Do (pas Does)."
+      },
+      {
+        "text": "Does the museum open on Sundays?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The museum = it → Does."
+      },
+      {
+        "text": "Do we need a ticket?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! We → Do we need?"
+      },
+      {
+        "text": "Does she watches TV every evening?",
+        "isCorrect": false,
+        "correction": "Does she watch TV every evening?",
+        "explanation": "Après Does, base verbale sans -s → watch."
+      },
+      {
+        "text": "Do your friends play video games?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Your friends = they → Do."
+      },
+      {
+        "text": "Does I need to register?",
+        "isCorrect": false,
+        "correction": "Do I need to register?",
+        "explanation": "Avec I, on utilise Do (pas Does)."
+      },
+      {
+        "text": "Does he enjoy hiking?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → Does + base verbale."
+      }
+    ]
+  },
+  {
+    "themeId": 3,
+    "themeName": "Présent simple interrogatif",
+    "themeIcon": "❓",
+    "themeDesc": "Loisirs & Voyages",
+    "level": 4,
+    "exerciseNum": 2,
+    "type": "error",
+    "title": "Trouve l'erreur – Les voyages",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "Does she travels alone?",
+        "isCorrect": false,
+        "correction": "Does she travel alone?",
+        "explanation": "Après Does, base verbale sans -s → travel."
+      },
+      {
+        "text": "Do they visit museums?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! They → Do they visit?"
+      },
+      {
+        "text": "Do he speak English?",
+        "isCorrect": false,
+        "correction": "Does he speak English?",
+        "explanation": "Avec he, on utilise Does."
+      },
+      {
+        "text": "Do you have a passport?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → Do you have?"
+      },
+      {
+        "text": "Does the flight takes long?",
+        "isCorrect": false,
+        "correction": "Does the flight take long?",
+        "explanation": "Après Does, base verbale sans -s → take."
+      },
+      {
+        "text": "Does we need a visa?",
+        "isCorrect": false,
+        "correction": "Do we need a visa?",
+        "explanation": "Avec we, on utilise Do."
+      },
+      {
+        "text": "Does she book hotels online?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She → Does she book?"
+      },
+      {
+        "text": "Do they speak French?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! They → Do they speak?"
+      },
+      {
+        "text": "Do I need to exchange money?",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! I → Do I need?"
+      },
+      {
+        "text": "Does he prefers camping?",
+        "isCorrect": false,
+        "correction": "Does he prefer camping?",
+        "explanation": "Après Does, base verbale sans -s → prefer."
+      }
+    ]
+  },
+  {
+    "themeId": 4,
+    "themeName": "Construction des phrases",
+    "themeIcon": "🔧",
+    "themeDesc": "Les animaux",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – Les animaux",
+    "instructions": "Choisis la phrase correctement construite.",
+    "questions": [
+      {
+        "text": "Quelle est la structure correcte ?",
+        "options": [
+          "A dog runs fast.",
+          "Fast runs a dog.",
+          "A fast dog runs quickly.",
+          "Runs a dog fast."
+        ],
+        "correct": 0,
+        "explanation": "Ordre correct en anglais : Sujet + Verbe + Adverbe."
+      },
+      {
+        "text": "Choisit la phrase correcte :",
+        "options": [
+          "Swim fish in the sea.",
+          "In the sea fish swim.",
+          "Fish swim in the sea.",
+          "Fish in the sea swim."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + Complément de lieu."
+      },
+      {
+        "text": "Quelle phrase est correcte ?",
+        "options": [
+          "The cat chases the mouse.",
+          "The cat the mouse chases.",
+          "Chases the cat the mouse.",
+          "The mouse chases the cat."
+        ],
+        "correct": 0,
+        "explanation": "Sujet + Verbe + COD. Attention à l'ordre sujet/objet !"
+      },
+      {
+        "text": "Trouve la phrase correcte :",
+        "options": [
+          "Barks the dog loudly.",
+          "The dog loudly barks.",
+          "The dog barks loudly.",
+          "Loudly the dog barks."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + Adverbe (l'adverbe suit le verbe)."
+      },
+      {
+        "text": "Choisit la bonne structure :",
+        "options": [
+          "The bird in a tree sings.",
+          "In a tree the bird sings.",
+          "The bird sings in a tree.",
+          "Sings the bird in a tree."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + Complément de lieu."
+      },
+      {
+        "text": "Quelle phrase est correcte ?",
+        "options": [
+          "Horses fast run in fields.",
+          "Horses run fast in fields.",
+          "Fast horses in fields run.",
+          "In fields run fast horses."
+        ],
+        "correct": 1,
+        "explanation": "Sujet + Verbe + Adverbe + Complément de lieu."
+      },
+      {
+        "text": "Quelle structure est correcte ?",
+        "options": [
+          "The elephant every day eats grass.",
+          "Every day eats the elephant grass.",
+          "The elephant eats grass every day.",
+          "Grass every day the elephant eats."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + COD + Complément de temps."
+      },
+      {
+        "text": "Choisit la phrase correcte :",
+        "options": [
+          "Snakes cold-blooded animals are.",
+          "Are snakes cold-blooded animals.",
+          "Snakes are cold-blooded animals.",
+          "Cold-blooded animals snakes are."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe être + Attribut."
+      },
+      {
+        "text": "Quelle phrase est correcte ?",
+        "options": [
+          "Flies the butterfly from flower to flower.",
+          "The butterfly from flower to flower flies.",
+          "The butterfly flies from flower to flower.",
+          "From flower to flower the butterfly flies."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + Complément de lieu."
+      },
+      {
+        "text": "Trouve la structure correcte :",
+        "options": [
+          "My dog has short legs and big ears.",
+          "My dog short legs and big ears has.",
+          "Has my dog short legs and big ears.",
+          "Short legs and big ears my dog has."
+        ],
+        "correct": 0,
+        "explanation": "Sujet + Verbe have + COD (liste avec 'and')."
+      },
+      {
+        "text": "Quelle phrase est correcte ?",
+        "options": [
+          "Every morning my cat purrs loudly.",
+          "My cat every morning loudly purrs.",
+          "My cat purrs loudly every morning.",
+          "Loudly purrs my cat every morning."
+        ],
+        "correct": 2,
+        "explanation": "Sujet + Verbe + Adverbe + Complément de temps."
+      },
+      {
+        "text": "Choisit la bonne structure :",
+        "options": [
+          "Rabbits eat plants and vegetables.",
+          "Eat rabbits plants and vegetables.",
+          "Plants and vegetables eat rabbits.",
+          "Rabbits plants and vegetables eat."
+        ],
+        "correct": 0,
+        "explanation": "Sujet + Verbe + COD (liste avec 'and')."
+      }
+    ]
+  },
+  {
+    "themeId": 4,
+    "themeName": "Construction des phrases",
+    "themeIcon": "🔧",
+    "themeDesc": "Les animaux",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – Les animaux",
+    "instructions": "Complète la phrase avec les mots dans le bon ordre.",
+    "questions": [
+      {
+        "text": "The dog ___ in the park. (runs / fast)",
+        "correct": "runs fast",
+        "explanation": "Verbe + adverbe : le verbe d'abord, puis l'adverbe de manière."
+      },
+      {
+        "text": "Fish ___ in cold water. (live)",
+        "correct": "live",
+        "explanation": "Fish (pluriel) + verbe sans -s → live."
+      },
+      {
+        "text": "The cat ___ every evening. (purrs / softly)",
+        "correct": "purrs softly",
+        "explanation": "Verbe + adverbe de manière."
+      },
+      {
+        "text": "My cat ___ on the sofa. (usually / sleeps)",
+        "correct": "usually sleeps",
+        "explanation": "Adverbe de fréquence avant le verbe."
+      },
+      {
+        "text": "The elephant ___ grass every day. (eats)",
+        "correct": "eats",
+        "explanation": "The elephant = it → eats."
+      },
+      {
+        "text": "Snakes ___ cold-blooded animals. (are)",
+        "correct": "are",
+        "explanation": "Sujet + be + attribut."
+      },
+      {
+        "text": "The butterfly ___ from flower to flower. (flies)",
+        "correct": "flies",
+        "explanation": "fly → flies (consonne + y → ies)."
+      },
+      {
+        "text": "Rabbits ___ grass and vegetables. (often / eat)",
+        "correct": "often eat",
+        "explanation": "Adverbe de fréquence avant le verbe principal."
+      },
+      {
+        "text": "The lion ___ in Africa. (lives / mostly)",
+        "correct": "mostly lives",
+        "explanation": "Adverbe de degré/fréquence avant le verbe."
+      },
+      {
+        "text": "Birds ___ in spring. (sing / their / song)",
+        "correct": "sing their song",
+        "explanation": "Verbe + déterminant possessif + COD."
+      },
+      {
+        "text": "Horses ___ in fields. (run / free)",
+        "correct": "run free",
+        "explanation": "Verbe + adjectif attribut."
+      },
+      {
+        "text": "The parrot ___ English words. (repeats)",
+        "correct": "repeats",
+        "explanation": "The parrot = it → repeats."
+      }
+    ]
+  },
+  {
+    "themeId": 4,
+    "themeName": "Construction des phrases",
+    "themeIcon": "🔧",
+    "themeDesc": "Les animaux",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – Les animaux",
+    "instructions": "Remets les mots dans le bon ordre pour former une phrase correcte.",
+    "questions": [
+      {
+        "words": [
+          "runs",
+          "dog",
+          "The",
+          "fast",
+          "park",
+          "in",
+          "the"
+        ],
+        "correct": "The dog runs fast in the park.",
+        "explanation": "Sujet + verbe + adverbe + lieu."
+      },
+      {
+        "words": [
+          "Fish",
+          "sea",
+          "the",
+          "in",
+          "swim"
+        ],
+        "correct": "Fish swim in the sea.",
+        "explanation": "Sujet + verbe + lieu."
+      },
+      {
+        "words": [
+          "cat",
+          "The",
+          "mouse",
+          "chases",
+          "the"
+        ],
+        "correct": "The cat chases the mouse.",
+        "explanation": "Sujet + verbe + COD."
+      },
+      {
+        "words": [
+          "bird",
+          "sings",
+          "The",
+          "tree",
+          "in",
+          "a"
+        ],
+        "correct": "The bird sings in a tree.",
+        "explanation": "Sujet + verbe + lieu."
+      },
+      {
+        "words": [
+          "elephant",
+          "grass",
+          "eats",
+          "The",
+          "every",
+          "day"
+        ],
+        "correct": "The elephant eats grass every day.",
+        "explanation": "Sujet + verbe + COD + temps."
+      },
+      {
+        "words": [
+          "Snakes",
+          "cold-blooded",
+          "are",
+          "animals"
+        ],
+        "correct": "Snakes are cold-blooded animals.",
+        "explanation": "Sujet + be + attribut."
+      },
+      {
+        "words": [
+          "butterfly",
+          "from",
+          "The",
+          "flower",
+          "flies",
+          "to",
+          "flower"
+        ],
+        "correct": "The butterfly flies from flower to flower.",
+        "explanation": "Sujet + verbe + lieu."
+      },
+      {
+        "words": [
+          "has",
+          "dog",
+          "big",
+          "ears",
+          "My",
+          "and",
+          "short",
+          "legs"
+        ],
+        "correct": "My dog has big ears and short legs.",
+        "explanation": "Sujet + have + COD1 + and + COD2."
+      },
+      {
+        "words": [
+          "purrs",
+          "morning",
+          "every",
+          "cat",
+          "My",
+          "loudly"
+        ],
+        "correct": "My cat purrs loudly every morning.",
+        "explanation": "Sujet + verbe + adverbe + temps."
+      },
+      {
+        "words": [
+          "eat",
+          "Rabbits",
+          "and",
+          "vegetables",
+          "plants"
+        ],
+        "correct": "Rabbits eat plants and vegetables.",
+        "explanation": "Sujet + verbe + COD1 + and + COD2."
+      },
+      {
+        "words": [
+          "horse",
+          "runs",
+          "The",
+          "very",
+          "fast"
+        ],
+        "correct": "The horse runs very fast.",
+        "explanation": "Sujet + verbe + intensif + adverbe."
+      },
+      {
+        "words": [
+          "parrot",
+          "words",
+          "The",
+          "English",
+          "repeats"
+        ],
+        "correct": "The parrot repeats English words.",
+        "explanation": "Sujet + verbe + adjectif + COD."
+      }
+    ]
+  },
+  {
+    "themeId": 4,
+    "themeName": "Construction des phrases",
+    "themeIcon": "🔧",
+    "themeDesc": "Les animaux",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – Les animaux",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "Fast runs the dog.",
+        "isCorrect": false,
+        "correction": "The dog runs fast.",
+        "explanation": "En anglais, le sujet est en première position : Sujet + Verbe + Adverbe."
+      },
+      {
+        "text": "Fish swim in the sea.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + Verbe + Lieu."
+      },
+      {
+        "text": "The cat chases the mouse.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + Verbe + COD."
+      },
+      {
+        "text": "The dog barks every day loudly.",
+        "isCorrect": false,
+        "correction": "The dog barks loudly every day.",
+        "explanation": "L'adverbe de manière (loudly) précède le complément de temps."
+      },
+      {
+        "text": "The bird in a tree sings.",
+        "isCorrect": false,
+        "correction": "The bird sings in a tree.",
+        "explanation": "Le verbe précède le complément de lieu : Sujet + Verbe + Lieu."
+      },
+      {
+        "text": "Horses run fast in fields.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + Verbe + Adverbe + Lieu."
+      },
+      {
+        "text": "The elephant eats grass every day.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + Verbe + COD + Temps."
+      },
+      {
+        "text": "Snakes cold-blooded animals are.",
+        "isCorrect": false,
+        "correction": "Snakes are cold-blooded animals.",
+        "explanation": "Avec to be : Sujet + be + Attribut. Le verbe n'est pas en dernière position."
+      },
+      {
+        "text": "My cat usually sleeps on the sofa.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! L'adverbe de fréquence est bien placé avant le verbe."
+      },
+      {
+        "text": "Rabbits often vegetables and plants eat.",
+        "isCorrect": false,
+        "correction": "Rabbits often eat plants and vegetables.",
+        "explanation": "Sujet + adv. fréquence + Verbe + COD."
+      },
+      {
+        "text": "The butterfly flies from flower to flower.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + Verbe + Lieu."
+      },
+      {
+        "text": "My dog has short legs and big ears.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! Sujet + have + COD1 + and + COD2."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – To be affirmatif (physique)",
+    "instructions": "Choisis la bonne forme du verbe to be.",
+    "questions": [
+      {
+        "text": "She ___ tall.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "be"
+        ],
+        "correct": 1,
+        "explanation": "She → is."
+      },
+      {
+        "text": "They ___ short.",
+        "options": [
+          "is",
+          "am",
+          "are",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "They → are."
+      },
+      {
+        "text": "He ___ very strong.",
+        "options": [
+          "am",
+          "are",
+          "is",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "He → is."
+      },
+      {
+        "text": "I ___ slim.",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "I → am."
+      },
+      {
+        "text": "We ___ athletic.",
+        "options": [
+          "is",
+          "am",
+          "are",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "We → are."
+      },
+      {
+        "text": "My brother ___ muscular.",
+        "options": [
+          "am",
+          "are",
+          "is",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "My brother = he → is."
+      },
+      {
+        "text": "You ___ very fit.",
+        "options": [
+          "am",
+          "is",
+          "are",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "You → are."
+      },
+      {
+        "text": "The students ___ young.",
+        "options": [
+          "is",
+          "am",
+          "are",
+          "be"
+        ],
+        "correct": 2,
+        "explanation": "The students = they → are."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 1,
+    "exerciseNum": 2,
+    "type": "qcm",
+    "title": "QCM – To be négatif (les couleurs)",
+    "instructions": "Choisis la bonne forme négative de to be.",
+    "questions": [
+      {
+        "text": "The sky ___ green.",
+        "options": [
+          "aren't",
+          "am not",
+          "isn't",
+          "is not"
+        ],
+        "correct": 2,
+        "explanation": "The sky = it → isn't (is not)."
+      },
+      {
+        "text": "The flowers ___ black.",
+        "options": [
+          "isn't",
+          "am not",
+          "aren't",
+          "is not"
+        ],
+        "correct": 2,
+        "explanation": "The flowers = they → aren't (are not)."
+      },
+      {
+        "text": "I ___ colourblind.",
+        "options": [
+          "isn't",
+          "aren't",
+          "am not",
+          "is not"
+        ],
+        "correct": 2,
+        "explanation": "I → am not."
+      },
+      {
+        "text": "The leaves ___ purple.",
+        "options": [
+          "isn't",
+          "am not",
+          "is not",
+          "aren't"
+        ],
+        "correct": 3,
+        "explanation": "The leaves = they → aren't."
+      },
+      {
+        "text": "He ___ wearing red today.",
+        "options": [
+          "aren't",
+          "am not",
+          "isn't",
+          "is not"
+        ],
+        "correct": 2,
+        "explanation": "He → isn't."
+      },
+      {
+        "text": "We ___ wearing the same colour.",
+        "options": [
+          "isn't",
+          "am not",
+          "are not",
+          "aren't"
+        ],
+        "correct": 3,
+        "explanation": "We → aren't (are not)."
+      },
+      {
+        "text": "She ___ dressed in blue.",
+        "options": [
+          "aren't",
+          "am not",
+          "is not",
+          "isn't"
+        ],
+        "correct": 3,
+        "explanation": "She → isn't."
+      },
+      {
+        "text": "You ___ wearing yellow.",
+        "options": [
+          "isn't",
+          "am not",
+          "aren't",
+          "is not"
+        ],
+        "correct": 2,
+        "explanation": "You → aren't."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 1,
+    "exerciseNum": 3,
+    "type": "qcm",
+    "title": "QCM – To be interrogatif (les qualités)",
+    "instructions": "Choisis la bonne question avec to be.",
+    "questions": [
+      {
+        "text": "___ she kind?",
+        "options": [
+          "Am",
+          "Do",
+          "Are",
+          "Is"
+        ],
+        "correct": 3,
+        "explanation": "She → Is she kind?"
+      },
+      {
+        "text": "___ they brave?",
+        "options": [
+          "Is",
+          "Am",
+          "Are",
+          "Do"
+        ],
+        "correct": 2,
+        "explanation": "They → Are they brave?"
+      },
+      {
+        "text": "___ he honest?",
+        "options": [
+          "Am",
+          "Are",
+          "Do",
+          "Is"
+        ],
+        "correct": 3,
+        "explanation": "He → Is he honest?"
+      },
+      {
+        "text": "___ you creative?",
+        "options": [
+          "Is",
+          "Am",
+          "Are",
+          "Do"
+        ],
+        "correct": 2,
+        "explanation": "You → Are you creative?"
+      },
+      {
+        "text": "___ I right?",
+        "options": [
+          "Is",
+          "Are",
+          "Do",
+          "Am"
+        ],
+        "correct": 3,
+        "explanation": "I → Am I right?"
+      },
+      {
+        "text": "___ we ready?",
+        "options": [
+          "Is",
+          "Am",
+          "Do",
+          "Are"
+        ],
+        "correct": 3,
+        "explanation": "We → Are we ready?"
+      },
+      {
+        "text": "___ the teacher strict?",
+        "options": [
+          "Am",
+          "Are",
+          "Do",
+          "Is"
+        ],
+        "correct": 3,
+        "explanation": "The teacher → Is the teacher strict?"
+      },
+      {
+        "text": "___ the students intelligent?",
+        "options": [
+          "Is",
+          "Am",
+          "Do",
+          "Are"
+        ],
+        "correct": 3,
+        "explanation": "The students = they → Are the students intelligent?"
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – To be affirmatif (physique)",
+    "instructions": "Complète avec am, is ou are.",
+    "questions": [
+      {
+        "text": "She ___ very tall and slim.",
+        "correct": "is",
+        "explanation": "She → is."
+      },
+      {
+        "text": "They ___ both athletic.",
+        "correct": "are",
+        "explanation": "They → are."
+      },
+      {
+        "text": "I ___ short but strong.",
+        "correct": "am",
+        "explanation": "I → am."
+      },
+      {
+        "text": "My parents ___ not very tall.",
+        "correct": "are",
+        "explanation": "My parents = they → are."
+      },
+      {
+        "text": "He ___ quite muscular.",
+        "correct": "is",
+        "explanation": "He → is."
+      },
+      {
+        "text": "You ___ really fit!",
+        "correct": "are",
+        "explanation": "You → are."
+      },
+      {
+        "text": "The children ___ small for their age.",
+        "correct": "are",
+        "explanation": "The children = they → are."
+      },
+      {
+        "text": "My sister ___ the tallest in the family.",
+        "correct": "is",
+        "explanation": "My sister = she → is."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 2,
+    "exerciseNum": 2,
+    "type": "fill",
+    "title": "Phrases à trous – To be négatif (couleurs)",
+    "instructions": "Complète avec la forme négative correcte de to be (isn't / aren't / am not).",
+    "questions": [
+      {
+        "text": "The grass ___ yellow.",
+        "correct": "isn't",
+        "explanation": "The grass = it → isn't."
+      },
+      {
+        "text": "The flowers ___ black.",
+        "correct": "aren't",
+        "explanation": "The flowers = they → aren't."
+      },
+      {
+        "text": "I ___ colourblind.",
+        "correct": "am not",
+        "explanation": "I → am not."
+      },
+      {
+        "text": "The sky at night ___ blue.",
+        "correct": "isn't",
+        "explanation": "The sky = it → isn't."
+      },
+      {
+        "text": "We ___ wearing the same colour.",
+        "correct": "aren't",
+        "explanation": "We → aren't."
+      },
+      {
+        "text": "He ___ dressed in red today.",
+        "correct": "isn't",
+        "explanation": "He → isn't."
+      },
+      {
+        "text": "You ___ wearing purple.",
+        "correct": "aren't",
+        "explanation": "You → aren't."
+      },
+      {
+        "text": "The leaves in winter ___ green.",
+        "correct": "aren't",
+        "explanation": "The leaves = they → aren't."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 2,
+    "exerciseNum": 3,
+    "type": "fill",
+    "title": "Phrases à trous – To be interrogatif (qualités)",
+    "instructions": "Complète avec Is, Are ou Am.",
+    "questions": [
+      {
+        "text": "___ she kind to everyone?",
+        "correct": "Is",
+        "explanation": "She → Is she?"
+      },
+      {
+        "text": "___ they honest people?",
+        "correct": "Are",
+        "explanation": "They → Are they?"
+      },
+      {
+        "text": "___ he very creative?",
+        "correct": "Is",
+        "explanation": "He → Is he?"
+      },
+      {
+        "text": "___ you ready for the exam?",
+        "correct": "Are",
+        "explanation": "You → Are you?"
+      },
+      {
+        "text": "___ I good enough?",
+        "correct": "Am",
+        "explanation": "I → Am I?"
+      },
+      {
+        "text": "___ we on the right track?",
+        "correct": "Are",
+        "explanation": "We → Are we?"
+      },
+      {
+        "text": "___ the teacher strict?",
+        "correct": "Is",
+        "explanation": "The teacher → Is."
+      },
+      {
+        "text": "___ the students enthusiastic?",
+        "correct": "Are",
+        "explanation": "The students = they → Are."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – To be affirmatif (physique)",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "She",
+          "very",
+          "is",
+          "tall"
+        ],
+        "correct": "She is very tall.",
+        "explanation": "Sujet + is + intensif + adjectif."
+      },
+      {
+        "words": [
+          "are",
+          "They",
+          "athletic",
+          "both"
+        ],
+        "correct": "They are both athletic.",
+        "explanation": "Sujet + are + adverbe + adjectif."
+      },
+      {
+        "words": [
+          "short",
+          "am",
+          "but",
+          "I",
+          "strong"
+        ],
+        "correct": "I am short but strong.",
+        "explanation": "Sujet + am + adjectif1 + but + adjectif2."
+      },
+      {
+        "words": [
+          "is",
+          "muscular",
+          "He",
+          "quite"
+        ],
+        "correct": "He is quite muscular.",
+        "explanation": "Sujet + is + adverbe de degré + adjectif."
+      },
+      {
+        "words": [
+          "really",
+          "are",
+          "You",
+          "fit"
+        ],
+        "correct": "You are really fit.",
+        "explanation": "Sujet + are + intensif + adjectif."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 3,
+    "exerciseNum": 2,
+    "type": "order",
+    "title": "Dans l'ordre – To be négatif (couleurs)",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "grass",
+          "The",
+          "yellow",
+          "isn't"
+        ],
+        "correct": "The grass isn't yellow.",
+        "explanation": "Sujet + isn't + adjectif."
+      },
+      {
+        "words": [
+          "aren't",
+          "flowers",
+          "The",
+          "black"
+        ],
+        "correct": "The flowers aren't black.",
+        "explanation": "Sujet + aren't + adjectif."
+      },
+      {
+        "words": [
+          "colourblind",
+          "not",
+          "am",
+          "I"
+        ],
+        "correct": "I am not colourblind.",
+        "explanation": "I + am not + adjectif."
+      },
+      {
+        "words": [
+          "red",
+          "isn't",
+          "He",
+          "today",
+          "wearing"
+        ],
+        "correct": "He isn't wearing red today.",
+        "explanation": "Sujet + isn't + gérondif + COD + temps."
+      },
+      {
+        "words": [
+          "aren't",
+          "We",
+          "same",
+          "the",
+          "colour",
+          "wearing"
+        ],
+        "correct": "We aren't wearing the same colour.",
+        "explanation": "Sujet + aren't + gérondif + déterminant + adjectif + COD."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 3,
+    "exerciseNum": 3,
+    "type": "order",
+    "title": "Dans l'ordre – To be interrogatif (qualités)",
+    "instructions": "Remets les mots dans le bon ordre pour former une question.",
+    "questions": [
+      {
+        "words": [
+          "she",
+          "kind",
+          "Is"
+        ],
+        "correct": "Is she kind?",
+        "explanation": "Is + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "they",
+          "brave",
+          "Are"
+        ],
+        "correct": "Are they brave?",
+        "explanation": "Are + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "honest",
+          "he",
+          "Is"
+        ],
+        "correct": "Is he honest?",
+        "explanation": "Is + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "creative",
+          "you",
+          "Are"
+        ],
+        "correct": "Are you creative?",
+        "explanation": "Are + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "I",
+          "Am",
+          "right"
+        ],
+        "correct": "Am I right?",
+        "explanation": "Am + I + adjectif + ?"
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – To be affirmatif (physique)",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She are very tall.",
+        "isCorrect": false,
+        "correction": "She is very tall.",
+        "explanation": "She → is (pas are)."
+      },
+      {
+        "text": "They are both athletic.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! They → are."
+      },
+      {
+        "text": "I are slim.",
+        "isCorrect": false,
+        "correction": "I am slim.",
+        "explanation": "I → am (pas are)."
+      },
+      {
+        "text": "He is quite muscular.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → is."
+      },
+      {
+        "text": "We is athletic.",
+        "isCorrect": false,
+        "correction": "We are athletic.",
+        "explanation": "We → are (pas is)."
+      },
+      {
+        "text": "You are really fit!",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → are."
+      },
+      {
+        "text": "The students is young.",
+        "isCorrect": false,
+        "correction": "The students are young.",
+        "explanation": "The students = they → are."
+      },
+      {
+        "text": "My sister is the tallest in the family.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! My sister = she → is."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 4,
+    "exerciseNum": 2,
+    "type": "error",
+    "title": "Trouve l'erreur – To be négatif (couleurs)",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "The sky isn't green.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The sky = it → isn't."
+      },
+      {
+        "text": "The flowers aren't black.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! The flowers = they → aren't."
+      },
+      {
+        "text": "I aren't colourblind.",
+        "isCorrect": false,
+        "correction": "I am not colourblind.",
+        "explanation": "I → am not (pas aren't)."
+      },
+      {
+        "text": "He isn't wearing red.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → isn't."
+      },
+      {
+        "text": "We isn't wearing the same colour.",
+        "isCorrect": false,
+        "correction": "We aren't wearing the same colour.",
+        "explanation": "We → aren't (pas isn't)."
+      },
+      {
+        "text": "She aren't dressed in blue.",
+        "isCorrect": false,
+        "correction": "She isn't dressed in blue.",
+        "explanation": "She → isn't (pas aren't)."
+      },
+      {
+        "text": "You aren't wearing yellow.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → aren't."
+      },
+      {
+        "text": "The leaves isn't purple.",
+        "isCorrect": false,
+        "correction": "The leaves aren't purple.",
+        "explanation": "The leaves = they → aren't."
+      }
+    ]
+  },
+  {
+    "themeId": 5,
+    "themeName": "Verbe To Be",
+    "themeIcon": "🌟",
+    "themeDesc": "Physique, couleurs & qualités",
+    "level": 4,
+    "exerciseNum": 3,
+    "type": "order",
+    "title": "Remets dans l'ordre – To be interrogatif (qualités) Niv.4",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "really",
+          "she",
+          "Is",
+          "creative"
+        ],
+        "correct": "Is she really creative?",
+        "explanation": "Is + sujet + adverbe + adjectif + ?"
+      },
+      {
+        "words": [
+          "Are",
+          "honest",
+          "people",
+          "they"
+        ],
+        "correct": "Are they honest people?",
+        "explanation": "Are + sujet + adjectif + nom + ?"
+      },
+      {
+        "words": [
+          "teacher",
+          "strict",
+          "Is",
+          "the"
+        ],
+        "correct": "Is the teacher strict?",
+        "explanation": "Is + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "students",
+          "Are",
+          "enthusiastic",
+          "the"
+        ],
+        "correct": "Are the students enthusiastic?",
+        "explanation": "Are + sujet + adjectif + ?"
+      },
+      {
+        "words": [
+          "right",
+          "Am",
+          "I",
+          "really"
+        ],
+        "correct": "Am I really right?",
+        "explanation": "Am + I + adverbe + adjectif + ?"
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 1,
+    "exerciseNum": 1,
+    "type": "qcm",
+    "title": "QCM – To have affirmatif (la famille)",
+    "instructions": "Choisis la bonne forme du verbe to have.",
+    "questions": [
+      {
+        "text": "She ___ two brothers.",
+        "options": [
+          "have",
+          "has",
+          "haves",
+          "is"
+        ],
+        "correct": 1,
+        "explanation": "She → has."
+      },
+      {
+        "text": "They ___ a big family.",
+        "options": [
+          "has",
+          "haves",
+          "is",
+          "have"
+        ],
+        "correct": 3,
+        "explanation": "They → have."
+      },
+      {
+        "text": "He ___ a sister.",
+        "options": [
+          "have",
+          "haves",
+          "has",
+          "is"
+        ],
+        "correct": 2,
+        "explanation": "He → has."
+      },
+      {
+        "text": "I ___ three cousins.",
+        "options": [
+          "has",
+          "haves",
+          "is",
+          "have"
+        ],
+        "correct": 3,
+        "explanation": "I → have."
+      },
+      {
+        "text": "We ___ a large family.",
+        "options": [
+          "has",
+          "haves",
+          "is",
+          "have"
+        ],
+        "correct": 3,
+        "explanation": "We → have."
+      },
+      {
+        "text": "My mother ___ four children.",
+        "options": [
+          "have",
+          "haves",
+          "is",
+          "has"
+        ],
+        "correct": 3,
+        "explanation": "My mother = she → has."
+      },
+      {
+        "text": "You ___ a lovely family.",
+        "options": [
+          "has",
+          "haves",
+          "is",
+          "have"
+        ],
+        "correct": 3,
+        "explanation": "You → have."
+      },
+      {
+        "text": "The Smiths ___ a golden retriever.",
+        "options": [
+          "has",
+          "haves",
+          "is",
+          "have"
+        ],
+        "correct": 3,
+        "explanation": "The Smiths = they → have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 1,
+    "exerciseNum": 2,
+    "type": "qcm",
+    "title": "QCM – To have négatif (vêtements)",
+    "instructions": "Choisis la bonne forme négative de to have.",
+    "questions": [
+      {
+        "text": "She ___ a coat today.",
+        "options": [
+          "don't have",
+          "hasn't",
+          "doesn't has",
+          "doesn't have"
+        ],
+        "correct": 3,
+        "explanation": "She → doesn't have."
+      },
+      {
+        "text": "They ___ the right shoes.",
+        "options": [
+          "doesn't have",
+          "hasn't",
+          "don't have",
+          "haven't"
+        ],
+        "correct": 2,
+        "explanation": "They → don't have."
+      },
+      {
+        "text": "He ___ a tie.",
+        "options": [
+          "don't have",
+          "haven't",
+          "doesn't have",
+          "hasn't"
+        ],
+        "correct": 2,
+        "explanation": "He → doesn't have."
+      },
+      {
+        "text": "I ___ a raincoat.",
+        "options": [
+          "doesn't have",
+          "hasn't",
+          "don't have",
+          "haven't"
+        ],
+        "correct": 2,
+        "explanation": "I → don't have."
+      },
+      {
+        "text": "We ___ matching uniforms.",
+        "options": [
+          "doesn't have",
+          "hasn't",
+          "don't have",
+          "haven't"
+        ],
+        "correct": 2,
+        "explanation": "We → don't have."
+      },
+      {
+        "text": "My sister ___ a scarf.",
+        "options": [
+          "don't have",
+          "haven't",
+          "doesn't have",
+          "hasn't"
+        ],
+        "correct": 2,
+        "explanation": "My sister = she → doesn't have."
+      },
+      {
+        "text": "You ___ the right size.",
+        "options": [
+          "doesn't have",
+          "hasn't",
+          "don't have",
+          "haven't"
+        ],
+        "correct": 2,
+        "explanation": "You → don't have."
+      },
+      {
+        "text": "The students ___ a school uniform.",
+        "options": [
+          "doesn't have",
+          "hasn't",
+          "don't have",
+          "haven't"
+        ],
+        "correct": 2,
+        "explanation": "The students = they → don't have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 1,
+    "exerciseNum": 3,
+    "type": "qcm",
+    "title": "QCM – To have interrogatif (parties du visage)",
+    "instructions": "Choisis la bonne forme interrogative de to have.",
+    "questions": [
+      {
+        "text": "___ she have blue eyes?",
+        "options": [
+          "Is",
+          "Do",
+          "Has",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "She → Does she have?"
+      },
+      {
+        "text": "___ they have the same nose?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Has"
+        ],
+        "correct": 2,
+        "explanation": "They → Do they have?"
+      },
+      {
+        "text": "___ he have a beard?",
+        "options": [
+          "Do",
+          "Is",
+          "Has",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "He → Does he have?"
+      },
+      {
+        "text": "___ you have dimples?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Has"
+        ],
+        "correct": 2,
+        "explanation": "You → Do you have?"
+      },
+      {
+        "text": "___ I have a big forehead?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Has"
+        ],
+        "correct": 2,
+        "explanation": "I → Do I have?"
+      },
+      {
+        "text": "___ we have similar features?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Has"
+        ],
+        "correct": 2,
+        "explanation": "We → Do we have?"
+      },
+      {
+        "text": "___ the baby have teeth yet?",
+        "options": [
+          "Do",
+          "Is",
+          "Has",
+          "Does"
+        ],
+        "correct": 3,
+        "explanation": "The baby = it → Does the baby have?"
+      },
+      {
+        "text": "___ the twins have identical faces?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Has"
+        ],
+        "correct": 2,
+        "explanation": "The twins = they → Do they have?"
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 2,
+    "exerciseNum": 1,
+    "type": "fill",
+    "title": "Phrases à trous – To have affirmatif (famille)",
+    "instructions": "Complète avec have ou has.",
+    "questions": [
+      {
+        "text": "My father ___ three brothers.",
+        "correct": "has",
+        "explanation": "My father = he → has."
+      },
+      {
+        "text": "They ___ a big house.",
+        "correct": "have",
+        "explanation": "They → have."
+      },
+      {
+        "text": "She ___ one daughter.",
+        "correct": "has",
+        "explanation": "She → has."
+      },
+      {
+        "text": "I ___ two grandparents alive.",
+        "correct": "have",
+        "explanation": "I → have."
+      },
+      {
+        "text": "We ___ a family reunion every Christmas.",
+        "correct": "have",
+        "explanation": "We → have."
+      },
+      {
+        "text": "My aunt ___ five children.",
+        "correct": "has",
+        "explanation": "My aunt = she → has."
+      },
+      {
+        "text": "You ___ a wonderful family!",
+        "correct": "have",
+        "explanation": "You → have."
+      },
+      {
+        "text": "My parents ___ been married for 20 years.",
+        "correct": "have",
+        "explanation": "My parents = they → have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 2,
+    "exerciseNum": 2,
+    "type": "fill",
+    "title": "Phrases à trous – To have négatif (vêtements)",
+    "instructions": "Complète avec don't have ou doesn't have.",
+    "questions": [
+      {
+        "text": "She ___ a winter coat.",
+        "correct": "doesn't have",
+        "explanation": "She → doesn't have."
+      },
+      {
+        "text": "They ___ the right shoes.",
+        "correct": "don't have",
+        "explanation": "They → don't have."
+      },
+      {
+        "text": "He ___ a tie for the interview.",
+        "correct": "doesn't have",
+        "explanation": "He → doesn't have."
+      },
+      {
+        "text": "I ___ a raincoat.",
+        "correct": "don't have",
+        "explanation": "I → don't have."
+      },
+      {
+        "text": "We ___ a school uniform.",
+        "correct": "don't have",
+        "explanation": "We → don't have."
+      },
+      {
+        "text": "My sister ___ a scarf.",
+        "correct": "doesn't have",
+        "explanation": "My sister = she → doesn't have."
+      },
+      {
+        "text": "You ___ the right size.",
+        "correct": "don't have",
+        "explanation": "You → don't have."
+      },
+      {
+        "text": "The students ___ lockers.",
+        "correct": "don't have",
+        "explanation": "The students = they → don't have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 2,
+    "exerciseNum": 3,
+    "type": "fill",
+    "title": "Phrases à trous – To have interrogatif (visage)",
+    "instructions": "Complète avec Do ou Does.",
+    "questions": [
+      {
+        "text": "___ she have blue eyes?",
+        "correct": "Does",
+        "explanation": "She → Does."
+      },
+      {
+        "text": "___ they have the same nose?",
+        "correct": "Do",
+        "explanation": "They → Do."
+      },
+      {
+        "text": "___ he have a beard?",
+        "correct": "Does",
+        "explanation": "He → Does."
+      },
+      {
+        "text": "___ you have dimples?",
+        "correct": "Do",
+        "explanation": "You → Do."
+      },
+      {
+        "text": "___ I have a big forehead?",
+        "correct": "Do",
+        "explanation": "I → Do."
+      },
+      {
+        "text": "___ we have similar features?",
+        "correct": "Do",
+        "explanation": "We → Do."
+      },
+      {
+        "text": "___ the baby have teeth yet?",
+        "correct": "Does",
+        "explanation": "The baby = it → Does."
+      },
+      {
+        "text": "___ the twins have identical faces?",
+        "correct": "Do",
+        "explanation": "The twins = they → Do."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 3,
+    "exerciseNum": 1,
+    "type": "order",
+    "title": "Dans l'ordre – To have affirmatif (famille)",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "She",
+          "two",
+          "has",
+          "brothers"
+        ],
+        "correct": "She has two brothers.",
+        "explanation": "Sujet + has + nombre + COD."
+      },
+      {
+        "words": [
+          "have",
+          "They",
+          "family",
+          "a",
+          "big"
+        ],
+        "correct": "They have a big family.",
+        "explanation": "Sujet + have + déterminant + adjectif + COD."
+      },
+      {
+        "words": [
+          "I",
+          "cousins",
+          "have",
+          "three"
+        ],
+        "correct": "I have three cousins.",
+        "explanation": "Sujet + have + nombre + COD."
+      },
+      {
+        "words": [
+          "has",
+          "father",
+          "My",
+          "brothers",
+          "three"
+        ],
+        "correct": "My father has three brothers.",
+        "explanation": "Sujet + has + nombre + COD."
+      },
+      {
+        "words": [
+          "We",
+          "reunion",
+          "have",
+          "family",
+          "a",
+          "year",
+          "every"
+        ],
+        "correct": "We have a family reunion every year.",
+        "explanation": "Sujet + have + COD + temps."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 3,
+    "exerciseNum": 2,
+    "type": "order",
+    "title": "Dans l'ordre – To have négatif (vêtements)",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "doesn't",
+          "She",
+          "coat",
+          "a",
+          "have",
+          "winter"
+        ],
+        "correct": "She doesn't have a winter coat.",
+        "explanation": "Sujet + doesn't have + déterminant + adjectif + COD."
+      },
+      {
+        "words": [
+          "don't",
+          "shoes",
+          "right",
+          "They",
+          "the",
+          "have"
+        ],
+        "correct": "They don't have the right shoes.",
+        "explanation": "Sujet + don't have + déterminant + adjectif + COD."
+      },
+      {
+        "words": [
+          "He",
+          "a",
+          "have",
+          "doesn't",
+          "tie"
+        ],
+        "correct": "He doesn't have a tie.",
+        "explanation": "Sujet + doesn't have + déterminant + COD."
+      },
+      {
+        "words": [
+          "uniform",
+          "school",
+          "a",
+          "don't",
+          "We",
+          "have"
+        ],
+        "correct": "We don't have a school uniform.",
+        "explanation": "Sujet + don't have + déterminant + adjectif + COD."
+      },
+      {
+        "words": [
+          "My",
+          "doesn't",
+          "sister",
+          "scarf",
+          "a",
+          "have"
+        ],
+        "correct": "My sister doesn't have a scarf.",
+        "explanation": "Sujet + doesn't have + déterminant + COD."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 3,
+    "exerciseNum": 3,
+    "type": "order",
+    "title": "Dans l'ordre – To have interrogatif (visage)",
+    "instructions": "Remets les mots dans le bon ordre pour former une question.",
+    "questions": [
+      {
+        "words": [
+          "she",
+          "Does",
+          "eyes",
+          "blue",
+          "have"
+        ],
+        "correct": "Does she have blue eyes?",
+        "explanation": "Does + sujet + have + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "same",
+          "they",
+          "Do",
+          "nose",
+          "have",
+          "the"
+        ],
+        "correct": "Do they have the same nose?",
+        "explanation": "Do + sujet + have + déterminant + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "beard",
+          "he",
+          "a",
+          "Does",
+          "have"
+        ],
+        "correct": "Does he have a beard?",
+        "explanation": "Does + sujet + have + déterminant + COD + ?"
+      },
+      {
+        "words": [
+          "dimples",
+          "Do",
+          "have",
+          "you"
+        ],
+        "correct": "Do you have dimples?",
+        "explanation": "Do + sujet + have + COD + ?"
+      },
+      {
+        "words": [
+          "have",
+          "teeth",
+          "yet",
+          "Does",
+          "baby",
+          "the"
+        ],
+        "correct": "Does the baby have teeth yet?",
+        "explanation": "Does + sujet + have + COD + adverbe + ?"
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 4,
+    "exerciseNum": 1,
+    "type": "error",
+    "title": "Trouve l'erreur – To have affirmatif (famille)",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She haves two brothers.",
+        "isCorrect": false,
+        "correction": "She has two brothers.",
+        "explanation": "She → has (haves n'existe pas)."
+      },
+      {
+        "text": "They have a big family.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! They → have."
+      },
+      {
+        "text": "I has three cousins.",
+        "isCorrect": false,
+        "correction": "I have three cousins.",
+        "explanation": "I → have (pas has)."
+      },
+      {
+        "text": "He has one sister.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! He → has."
+      },
+      {
+        "text": "My mother has four children.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! My mother = she → has."
+      },
+      {
+        "text": "We has a big house.",
+        "isCorrect": false,
+        "correction": "We have a big house.",
+        "explanation": "We → have (pas has)."
+      },
+      {
+        "text": "You have a lovely family.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → have."
+      },
+      {
+        "text": "The Smiths has a dog.",
+        "isCorrect": false,
+        "correction": "The Smiths have a dog.",
+        "explanation": "The Smiths = they → have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 4,
+    "exerciseNum": 2,
+    "type": "error",
+    "title": "Trouve l'erreur – To have négatif (vêtements)",
+    "instructions": "La phrase est-elle CORRECTE ou INCORRECTE ?",
+    "questions": [
+      {
+        "text": "She doesn't have a coat.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! She → doesn't have."
+      },
+      {
+        "text": "They doesn't have the right shoes.",
+        "isCorrect": false,
+        "correction": "They don't have the right shoes.",
+        "explanation": "They → don't have (pas doesn't)."
+      },
+      {
+        "text": "He don't have a tie.",
+        "isCorrect": false,
+        "correction": "He doesn't have a tie.",
+        "explanation": "He → doesn't have (pas don't)."
+      },
+      {
+        "text": "I don't have a raincoat.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! I → don't have."
+      },
+      {
+        "text": "We don't have a uniform.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! We → don't have."
+      },
+      {
+        "text": "My sister doesn't has a scarf.",
+        "isCorrect": false,
+        "correction": "My sister doesn't have a scarf.",
+        "explanation": "Après doesn't, base verbale → have (pas has)."
+      },
+      {
+        "text": "You don't have the right size.",
+        "isCorrect": true,
+        "correction": null,
+        "explanation": "Correct ! You → don't have."
+      },
+      {
+        "text": "The students doesn't have lockers.",
+        "isCorrect": false,
+        "correction": "The students don't have lockers.",
+        "explanation": "The students = they → don't have."
+      }
+    ]
+  },
+  {
+    "themeId": 6,
+    "themeName": "Verbe To Have",
+    "themeIcon": "💎",
+    "themeDesc": "Famille, vêtements & visage",
+    "level": 4,
+    "exerciseNum": 3,
+    "type": "order",
+    "title": "Remets dans l'ordre – To have interrogatif (visage) Niv.4",
+    "instructions": "Remets les mots dans le bon ordre.",
+    "questions": [
+      {
+        "words": [
+          "she",
+          "blue",
+          "Does",
+          "really",
+          "eyes",
+          "have"
+        ],
+        "correct": "Does she really have blue eyes?",
+        "explanation": "Does + sujet + adverbe + have + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "identical",
+          "twins",
+          "the",
+          "Do",
+          "faces",
+          "have"
+        ],
+        "correct": "Do the twins have identical faces?",
+        "explanation": "Do + sujet + have + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "big",
+          "I",
+          "Do",
+          "have",
+          "a",
+          "forehead"
+        ],
+        "correct": "Do I have a big forehead?",
+        "explanation": "Do + I + have + déterminant + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "similar",
+          "we",
+          "features",
+          "Do",
+          "have"
+        ],
+        "correct": "Do we have similar features?",
+        "explanation": "Do + we + have + adjectif + COD + ?"
+      },
+      {
+        "words": [
+          "have",
+          "teeth",
+          "yet",
+          "Does",
+          "baby",
+          "the"
+        ],
+        "correct": "Does the baby have teeth yet?",
+        "explanation": "Does + sujet + have + COD + adverbe + ?"
+      }
+    ]
+  }
+];
+
+// =====================================================
+// CONFIG & STATE
+// =====================================================
+const DEFAULT_STUDENT_CODE = 'anglais2024';
+const DEFAULT_TEACHER_CODE = '0504';
+
+function getConfig(key, def) {
+  try { return localStorage.getItem('gramy_' + key) || def; } catch(e) { return def; }
+}
+function setConfig(key, val) {
+  try { localStorage.setItem('gramy_' + key, val); } catch(e) {}
+}
+function getAllStudents() {
+  try { return JSON.parse(localStorage.getItem('gramy_students') || '{}'); } catch(e) { return {}; }
+}
+function saveStudents(data) {
+  try { localStorage.setItem('gramy_students', JSON.stringify(data)); } catch(e) {}
+}
+
+let currentStudent = null; // { id, firstname, lastname, classname }
+let currentScreen = 'screen-home';
+let prevScreen = 'screen-home';
+let currentThemeId = null;
+let currentLevelFilter = 1;
+let currentExercise = null; // the exercise object
+let currentQuestionIndex = 0;
+let currentAnswers = []; // {correct: bool, userAnswer: any}
+let wordOrderState = {}; // {bankWords: [...], answerWords: [...]}
+
+// =====================================================
+// STARS
+// =====================================================
+(function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*4}s`;
+    container.appendChild(s);
+  }
+})();
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  prevScreen = currentScreen;
+  currentScreen = id;
+  window.scrollTo(0, 0);
+}
+function goHome() { showScreen('screen-home'); }
+function goBack() { showScreen(prevScreen); }
+function logout() {
+  currentStudent = null;
+  showScreen('screen-home');
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+function showToast(msg, duration = 2400) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// =====================================================
+// PORTAL
+// =====================================================
+function showPortal(type) {
+  if (type === 'student') {
+    document.getElementById('student-code-input').value = '';
+    showScreen('screen-student-login');
+  } else {
+    document.getElementById('teacher-code-input').value = '';
+    showScreen('screen-teacher-login');
+  }
+}
+
+// =====================================================
+// STUDENT AUTH
+// =====================================================
+function checkStudentCode() {
+  const code = document.getElementById('student-code-input').value.trim();
+  const valid = getConfig('student_code', DEFAULT_STUDENT_CODE);
+  if (code === valid) {
+    showScreen('screen-student-id');
+    document.getElementById('id-firstname').value = '';
+    document.getElementById('id-lastname').value = '';
+    document.getElementById('id-class').value = '';
+  } else {
+    document.getElementById('student-code-input').classList.add('shake');
+    setTimeout(() => document.getElementById('student-code-input').classList.remove('shake'), 500);
+    showToast('❌ Code incorrect !');
+  }
+}
+
+function validateStudentId() {
+  const fn = document.getElementById('id-firstname').value.trim().toUpperCase();
+  const ln = document.getElementById('id-lastname').value.trim().toUpperCase();
+  const cl = document.getElementById('id-class').value.trim().toUpperCase();
+  if (fn.length < 1 || ln.length < 1 || cl.length < 1) {
+    showToast('⚠️ Remplis tous les champs !'); return;
+  }
+  const id = fn + ln + '_' + cl;
+  currentStudent = { id, firstname: fn, lastname: ln, classname: cl };
+  // ensure student record exists
+  const students = getAllStudents();
+  if (!students[id]) {
+    students[id] = { firstname: fn, lastname: ln, classname: cl, scores: {}, completed: {} };
+    saveStudents(students);
+  }
+  showStudentDashboard();
+}
+
+function getStudentData() {
+  const students = getAllStudents();
+  if (!students[currentStudent.id]) {
+    students[currentStudent.id] = { firstname: currentStudent.firstname, lastname: currentStudent.lastname, classname: currentStudent.classname, scores: {}, completed: {} };
+    saveStudents(students);
+  }
+  return students[currentStudent.id];
+}
+function saveStudentData(data) {
+  const students = getAllStudents();
+  students[currentStudent.id] = data;
+  saveStudents(students);
+}
+
+// =====================================================
+// STUDENT DASHBOARD
+// =====================================================
+function showStudentDashboard() {
+  document.getElementById('welcome-name').textContent = '⚡ ' + currentStudent.firstname + currentStudent.lastname + ' !';
+  document.getElementById('welcome-class').textContent = currentStudent.classname;
+  renderThemesGrid();
+  showScreen('screen-student-dashboard');
+}
+
+function getThemes() {
+  const themeMap = {};
+  EXERCISES.forEach(ex => {
+    if (!themeMap[ex.themeId]) {
+      themeMap[ex.themeId] = { id: ex.themeId, name: ex.themeName, icon: ex.themeIcon, desc: ex.themeDesc, exercises: [] };
+    }
+    themeMap[ex.themeId].exercises.push(ex);
+  });
+  return Object.values(themeMap).sort((a, b) => a.id - b.id);
+}
+
+function renderThemesGrid() {
+  const data = getStudentData();
+  const themes = getThemes();
+  const grid = document.getElementById('themes-grid');
+  grid.innerHTML = '';
+  themes.forEach(theme => {
+    const totalEx = theme.exercises.length;
+    const doneEx = theme.exercises.filter(ex => {
+      const key = ex.themeId + '_' + ex.level + '_' + ex.exerciseNum;
+      return data.completed[key];
+    }).length;
+    const pct = totalEx > 0 ? Math.round(doneEx / totalEx * 100) : 0;
+    const allDone = doneEx === totalEx;
+    const started = doneEx > 0;
+    const statusClass = allDone ? 'status-done' : (started ? 'status-in-progress' : 'status-new');
+    const statusLabel = allDone ? '✓ Terminé' : (started ? 'En cours' : 'Nouveau');
+    const card = document.createElement('div');
+    card.className = 'theme-card';
+    card.innerHTML = `
+      <span class="theme-status ${statusClass}">${statusLabel}</span>
+      <span class="theme-icon">${theme.icon}</span>
+      <h3>${theme.name}</h3>
+      <p class="theme-meta">${theme.desc} · ${doneEx}/${totalEx} exercices</p>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>`;
+    card.onclick = () => openTheme(theme.id);
+    grid.appendChild(card);
+  });
+}
+
+// =====================================================
+// THEME DETAIL
+// =====================================================
+function openTheme(themeId) {
+  currentThemeId = themeId;
+  const theme = getThemes().find(t => t.id === themeId);
+  document.getElementById('theme-detail-title').textContent = theme.icon + ' ' + theme.name;
+  // get levels
+  const levels = [...new Set(theme.exercises.map(e => e.level))].sort();
+  currentLevelFilter = levels[0];
+  renderLevelsTabs(levels, theme);
+  renderExercisesList(theme);
+  showScreen('screen-theme-detail');
+}
+
+function renderLevelsTabs(levels, theme) {
+  const data = getStudentData();
+  const tabs = document.getElementById('levels-tabs');
+  tabs.innerHTML = '';
+  const levelLabels = { 1: '🔵 Niv. 1 – QCM', 2: '🟡 Niv. 2 – Trous', 3: '🟠 Niv. 3 – Ordre', 4: '🔴 Niv. 4 – Erreur' };
+  levels.forEach(lv => {
+    const exForLevel = theme.exercises.filter(e => e.level === lv);
+    const doneAll = exForLevel.every(e => data.completed[e.themeId + '_' + e.level + '_' + e.exerciseNum]);
+    const tab = document.createElement('div');
+    tab.className = 'level-tab' + (lv === currentLevelFilter ? ' active' : '') + (doneAll ? ' done' : '');
+    tab.textContent = (levelLabels[lv] || 'Niveau ' + lv) + (doneAll ? ' ✓' : '');
+    tab.onclick = () => { currentLevelFilter = lv; renderLevelsTabs(levels, theme); renderExercisesList(theme); };
+    tabs.appendChild(tab);
+  });
+}
+
+const typeLabels = { qcm: '🔵 QCM', fill: '🟡 Phrases à trous', order: '🟠 Remets dans l\'ordre', error: '🔴 Trouve l\'erreur' };
+
+function renderExercisesList(theme) {
+  const data = getStudentData();
+  const list = document.getElementById('exercises-list');
+  list.innerHTML = '';
+  const filtered = theme.exercises.filter(e => e.level === currentLevelFilter);
+  if (filtered.length === 0) { list.innerHTML = '<p style="color:var(--silver);font-size:.88rem">Aucun exercice pour ce niveau.</p>'; return; }
+  filtered.forEach(ex => {
+    const key = ex.themeId + '_' + ex.level + '_' + ex.exerciseNum;
+    const done = data.completed[key];
+    const score = data.scores[key];
+    const row = document.createElement('div');
+    row.className = 'exercise-row';
+    row.innerHTML = `
+      <span class="ex-icon">${typeLabels[ex.type]?.split(' ')[0] || '📝'}</span>
+      <div class="ex-info">
+        <h5>${ex.title}</h5>
+        <p>${typeLabels[ex.type] || ex.type} · ${ex.questions.length} questions</p>
+      </div>
+      ${done ? `<span class="ex-score-badge">${score !== undefined ? score + '%' : '✓'}</span><span class="ex-done-icon">✅</span>` : '<span style="color:var(--silver);font-size:.85rem">À faire</span>'}`;
+    row.onclick = () => startExercise(ex);
+    list.appendChild(row);
+  });
+}
+
+// =====================================================
+// EXERCISE ENGINE
+// =====================================================
+function startExercise(ex) {
+  currentExercise = ex;
+  currentQuestionIndex = 0;
+  currentAnswers = [];
+  wordOrderState = {};
+  document.getElementById('ex-breadcrumb').textContent = ex.themeName + ' › Niveau ' + ex.level;
+  document.getElementById('ex-title').textContent = ex.title;
+  document.getElementById('ex-type-badge').textContent = typeLabels[ex.type] || ex.type;
+  renderQuestion();
+  showScreen('screen-exercise');
+}
+
+function renderQuestion() {
+  const ex = currentExercise;
+  const q = ex.questions[currentQuestionIndex];
+  const content = document.getElementById('exercise-content');
+  const total = ex.questions.length;
+  document.getElementById('ex-progress-text').textContent = 'Question ' + (currentQuestionIndex + 1) + ' / ' + total;
+  document.getElementById('btn-check').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-finish').style.display = 'none';
+
+  let html = `<div class="question-card" id="qcard">
+    <div class="q-number">Question ${currentQuestionIndex + 1} / ${total}</div>`;
+
+  if (ex.type === 'qcm') {
+    html += `<div class="q-text">${q.text.replace('___', '<strong>___</strong>')}</div>
+    <div class="qcm-options">`;
+    q.options.forEach((opt, i) => {
+      html += `<button class="qcm-option" onclick="selectQCM(${i})">${opt}</button>`;
+    });
+    html += '</div>';
+  } else if (ex.type === 'fill') {
+    const parts = q.text.split('___');
+    html += `<div class="blank-sentence">${parts[0]}<input class="blank-input" id="blank-input" placeholder="?" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')checkAnswer()">${parts[1] || ''}</div>`;
+  } else if (ex.type === 'order') {
+    // shuffle words
+    const shuffled = [...q.words].sort(() => Math.random() - .5);
+    wordOrderState = { bankWords: shuffled.map((w,i) => ({word:w,idx:i,used:false})), answerWords: [] };
+    html += `<p style="color:var(--silver);font-size:.83rem;margin-bottom:11px">Clique sur les mots dans le bon ordre :</p>
+    <div class="word-bank" id="word-bank">${shuffled.map((w,i) => `<span class="word-token" id="wt${i}" onclick="selectWord(${i})">${w}</span>`).join('')}</div>
+    <div class="answer-area" id="answer-area"></div>`;
+  } else if (ex.type === 'error') {
+    html += `<div class="error-sentence">${q.text}</div>
+    <div class="error-options">
+      <div class="error-option" onclick="selectError(true)">✅ Correcte</div>
+      <div class="error-option" onclick="selectError(false)">❌ Incorrecte</div>
+    </div>`;
+  }
+
+  html += '</div>';
+  // instructions banner
+  html = `<div style="background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.18);border-radius:9px;padding:10px 14px;margin-bottom:14px;font-size:.83rem;color:var(--silver)">${ex.instructions}</div>` + html;
+  content.innerHTML = html;
+
+  if (ex.type === 'fill') {
+    setTimeout(() => { const el = document.getElementById('blank-input'); if (el) el.focus(); }, 100);
+    document.getElementById('btn-check').style.display = 'inline-flex';
+  } else if (ex.type === 'order') {
+    document.getElementById('btn-check').style.display = 'inline-flex';
+  }
+}
+
+// QCM
+function selectQCM(idx) {
+  const q = currentExercise.questions[currentQuestionIndex];
+  const opts = document.querySelectorAll('.qcm-option');
+  opts.forEach(o => { o.classList.add('disabled'); });
+  const isCorrect = idx === q.correct;
+  opts[idx].classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+  if (!isCorrect) opts[q.correct].classList.add('show-correct');
+  document.getElementById('qcard').classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+  showFeedback(isCorrect, q, isCorrect ? null : q.options[q.correct]);
+  currentAnswers.push({ correct: isCorrect, userAnswer: q.options[idx] });
+  showNextOrFinish();
+}
+
+// FILL
+function checkAnswer() {
+  const ex = currentExercise;
+  const q = ex.questions[currentQuestionIndex];
+  if (ex.type === 'fill') {
+    const input = document.getElementById('blank-input');
+    if (!input) return;
+    const val = input.value.trim().toLowerCase();
+    const correct = q.correct.toLowerCase();
+    const isCorrect = val === correct;
+    input.classList.add(isCorrect ? 'correct' : 'wrong');
+    input.disabled = true;
+    document.getElementById('qcard').classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+    showFeedback(isCorrect, q, isCorrect ? null : q.correct);
+    currentAnswers.push({ correct: isCorrect, userAnswer: input.value.trim() });
+    document.getElementById('btn-check').style.display = 'none';
+    showNextOrFinish();
+  } else if (ex.type === 'order') {
+    const built = wordOrderState.answerWords.join(' ');
+    const correct = q.correct.replace(/\.$/, '').trim();
+    const builtClean = built.replace(/\.$/, '').trim();
+    const isCorrect = builtClean.toLowerCase() === correct.toLowerCase();
+    document.getElementById('qcard').classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+    // freeze tokens
+    document.querySelectorAll('.word-token,.answer-token').forEach(t => { t.style.pointerEvents='none'; });
+    showFeedback(isCorrect, q, isCorrect ? null : q.correct);
+    currentAnswers.push({ correct: isCorrect, userAnswer: built });
+    document.getElementById('btn-check').style.display = 'none';
+    showNextOrFinish();
+  }
+}
+
+// ORDER
+function selectWord(idx) {
+  const state = wordOrderState;
+  const token = state.bankWords[idx];
+  if (token.used) return;
+  token.used = true;
+  state.answerWords.push(token.word);
+  document.getElementById('wt' + idx).classList.add('used');
+  renderAnswerArea();
+}
+function removeAnswerWord(pos) {
+  const state = wordOrderState;
+  const word = state.answerWords[pos];
+  state.answerWords.splice(pos, 1);
+  // find in bank
+  const bankToken = state.bankWords.find(t => t.word === word && t.used);
+  if (bankToken) {
+    bankToken.used = false;
+    document.getElementById('wt' + bankToken.idx).classList.remove('used');
+  }
+  renderAnswerArea();
+}
+function renderAnswerArea() {
+  const area = document.getElementById('answer-area');
+  if (!area) return;
+  area.innerHTML = wordOrderState.answerWords.map((w, i) =>
+    `<span class="answer-token" onclick="removeAnswerWord(${i})">${w}</span>`).join('');
+  if (wordOrderState.answerWords.length === 0) area.innerHTML = '<span style="color:rgba(255,255,255,.2);font-size:.82rem">Clique sur les mots ci-dessus…</span>';
+}
+
+// ERROR
+function selectError(userSaysCorrect) {
+  const q = currentExercise.questions[currentQuestionIndex];
+  const isCorrect = userSaysCorrect === q.isCorrect;
+  const opts = document.querySelectorAll('.error-option');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[userSaysCorrect ? 0 : 1].classList.add(isCorrect ? 'correct-opt' : 'wrong-opt');
+  if (!isCorrect) opts[q.isCorrect ? 0 : 1].classList.add('show-correct-opt');
+  document.getElementById('qcard').classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+  showFeedback(isCorrect, q, q.correction);
+  currentAnswers.push({ correct: isCorrect, userAnswer: userSaysCorrect ? 'Correcte' : 'Incorrecte' });
+  showNextOrFinish();
+}
+
+function showFeedback(isCorrect, q, correctionText) {
+  const card = document.getElementById('qcard');
+  const fb = document.createElement('div');
+  fb.className = 'feedback-box ' + (isCorrect ? 'feedback-correct' : 'feedback-wrong');
+  let html = isCorrect ? '✅ <strong>Bravo !</strong>' : '❌ <strong>Pas tout à fait…</strong>';
+  if (!isCorrect && correctionText) {
+    html += `<div class="correction">✏️ Réponse : <em>${correctionText}</em></div>`;
+  }
+  if (q.explanation) {
+    html += `<div class="explanation">💡 ${q.explanation}</div>`;
+  }
+  fb.innerHTML = html;
+  card.appendChild(fb);
+}
+
+function showNextOrFinish() {
+  const last = currentQuestionIndex === currentExercise.questions.length - 1;
+  if (last) {
+    document.getElementById('btn-finish').style.display = 'inline-flex';
+  } else {
+    document.getElementById('btn-next').style.display = 'inline-flex';
+  }
+}
+
+function nextQuestion() {
+  currentQuestionIndex++;
+  renderQuestion();
+}
+
+function finishExercise() {
+  const ex = currentExercise;
+  const total = ex.questions.length;
+  const correct = currentAnswers.filter(a => a.correct).length;
+  const pct = Math.round(correct / total * 100);
+  const key = ex.themeId + '_' + ex.level + '_' + ex.exerciseNum;
+
+  // save score
+  const data = getStudentData();
+  data.scores[key] = pct;
+  data.completed[key] = true;
+  // save detailed answers for PDF
+  if (!data.details) data.details = {};
+  data.details[key] = {
+    title: ex.title,
+    themeName: ex.themeName,
+    level: ex.level,
+    type: ex.type,
+    questions: ex.questions.map((q, i) => ({
+      text: q.text,
+      userAnswer: currentAnswers[i] ? currentAnswers[i].userAnswer : '',
+      correct: currentAnswers[i] ? currentAnswers[i].correct : false,
+      correctAnswer: ex.type === 'qcm' ? q.options[q.correct] : ex.type === 'fill' ? q.correct : ex.type === 'order' ? q.correct : (q.isCorrect ? 'Correcte' : 'Incorrecte'),
+      explanation: q.explanation
+    }))
+  };
+  saveStudentData(data);
+
+  // show results
+  showResults(pct, correct, total);
+}
+
+function showResults(pct, correct, total) {
+  document.getElementById('results-pct').textContent = pct + '%';
+  document.getElementById('results-title').textContent = currentExercise.title;
+  const msgs = [
+    [90, '🏆 <strong>Exceptionnel !</strong> Tu maîtrises parfaitement !'],
+    [70, '⭐ <strong>Très bien !</strong> Continue comme ça !'],
+    [50, '💪 <strong>Pas mal !</strong> Encore un effort !'],
+    [0, '📖 <strong>Courage !</strong> Relis la correction et réessaie !']
+  ];
+  const msg = msgs.find(m => pct >= m[0]);
+  document.getElementById('results-message').innerHTML = (msg ? msg[1] : '') + '<br><small style="color:var(--silver)">' + correct + ' / ' + total + ' réponses correctes</small>';
+  // animate arc
+  const arc = document.getElementById('score-arc');
+  if (arc) {
+    setTimeout(() => {
+      const dash = (pct / 100) * 100;
+      arc.setAttribute('stroke-dasharray', dash + ' ' + (100 - dash));
+    }, 200);
+  }
+  showScreen('screen-results');
+}
+
+function returnToTheme() {
+  const theme = getThemes().find(t => t.id === currentThemeId);
+  if (theme) {
+    document.getElementById('theme-detail-title').textContent = theme.icon + ' ' + theme.name;
+    const levels = [...new Set(theme.exercises.map(e => e.level))].sort();
+    renderLevelsTabs(levels, theme);
+    renderExercisesList(theme);
+    showScreen('screen-theme-detail');
+  } else {
+    showStudentDashboard();
+  }
+}
+
+// =====================================================
+// PDF EXPORT
+// =====================================================
+function exportPDF() {
+  const data = getStudentData();
+  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Fiche Bilan – GRAMY</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:780px;margin:0 auto;padding:20px;color:#222}
+h1{color:#8B0000;font-size:1.4rem;border-bottom:2px solid #FFD700;padding-bottom:8px}
+h2{color:#4B0082;font-size:1.1rem;margin-top:24px;border-left:4px solid #FFD700;padding-left:10px}
+h3{color:#666;font-size:.95rem;margin:12px 0 6px}
+.student-info{background:#f9f5e8;border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:18px}
+.q-block{background:#fafafa;border:1px solid #eee;border-radius:6px;padding:10px;margin-bottom:9px}
+.q-text{font-weight:bold;margin-bottom:6px}
+.answer-row{display:flex;gap:12px;font-size:.88rem;margin-bottom:3px;flex-wrap:wrap}
+.answer-given{padding:3px 10px;border-radius:4px}
+.answer-correct{background:#d4edda;color:#155724}
+.answer-wrong{background:#f8d7da;color:#721c24}
+.correct-answer{color:#155724;font-weight:bold}
+.explanation{color:#555;font-style:italic;font-size:.83rem}
+.score-badge{display:inline-block;background:#FFD700;color:#000;font-weight:bold;border-radius:20px;padding:3px 14px;font-size:.95rem}
+.theme-header{background:#4B0082;color:#fff;padding:8px 14px;border-radius:6px;margin-top:20px;margin-bottom:12px}
+.theme-header h2{color:#FFD700;border:none;margin:0;padding:0}
+@media print{.no-print{display:none}button{display:none}.q-block{break-inside:avoid}.theme-header{break-inside:avoid}}
+</style></head><body>
+<div class="no-print" style="margin-bottom:16px">
+  <button onclick="window.print()" style="background:#8B0000;color:white;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-size:1rem">🖨️ Imprimer / Sauvegarder en PDF</button>
+</div>
+<h1>⚡ GRAMY – Fiche Bilan</h1>
+<div class="student-info">
+  <strong>Élève :</strong> ${data.firstname}${data.lastname} &nbsp;|&nbsp; <strong>Classe :</strong> ${data.classname}<br>
+  <strong>Date :</strong> ${new Date().toLocaleDateString('fr-FR')}
+</div>`;
+
+  if (!data.details || Object.keys(data.details).length === 0) {
+    html += '<p>Aucun exercice complété pour l\'instant.</p>';
+  } else {
+    // group by theme
+    const themes = getThemes();
+    themes.forEach(theme => {
+      const themeKeys = Object.keys(data.details).filter(k => k.startsWith(theme.id + '_'));
+      if (themeKeys.length === 0) return;
+      html += `<div class="theme-header"><h2>${theme.icon} ${theme.name}</h2></div>`;
+      themeKeys.sort().forEach(key => {
+        const det = data.details[key];
+        const score = data.scores[key];
+        html += `<h2>${det.title} <span class="score-badge">${score !== undefined ? score + '%' : '?'}</span></h2>`;
+        det.questions.forEach((q, i) => {
+          html += `<div class="q-block">
+            <div class="q-text">${i+1}. ${q.text}</div>
+            <div class="answer-row">
+              <span>Réponse : <span class="answer-given ${q.correct?'answer-correct':'answer-wrong'}">${q.userAnswer || '–'}</span></span>
+              ${!q.correct ? `<span class="correct-answer">✓ ${q.correctAnswer}</span>` : ''}
+            </div>
+            ${q.explanation ? `<div class="explanation">💡 ${q.explanation}</div>` : ''}
+          </div>`;
+        });
+      });
+    });
+  }
+
+  // Add auto-print script so the PDF dialog opens immediately
+  html += '<script>window.onload=function(){window.print();}<\/script></body></html>';
+
+  // Use a hidden iframe — no popup blocker, triggers native print/save-as-PDF dialog
+  const existingIframe = document.getElementById('pdf-iframe');
+  if (existingIframe) existingIframe.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'pdf-iframe';
+  iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;border:none;opacity:0';
+  document.body.appendChild(iframe);
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  iframe.src = url;
+
+  showToast('📄 Génération de la fiche PDF…');
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+// =====================================================
+// TEACHER
+// =====================================================
+function checkTeacherCode() {
+  const code = document.getElementById('teacher-code-input').value.trim();
+  const valid = getConfig('teacher_code', DEFAULT_TEACHER_CODE);
+  if (code === valid) {
+    showTeacherDashboard();
+  } else {
+    document.getElementById('teacher-code-input').classList.add('shake');
+    setTimeout(() => document.getElementById('teacher-code-input').classList.remove('shake'), 500);
+    showToast('❌ Code incorrect !');
+  }
+}
+
+function showTeacherDashboard() {
+  // load settings
+  document.getElementById('setting-student-code').value = getConfig('student_code', DEFAULT_STUDENT_CODE);
+  document.getElementById('setting-new-teacher-code').value = '';
+  switchTeacherTab('settings');
+  showScreen('screen-teacher-dashboard');
+}
+
+function switchTeacherTab(tab) {
+  document.querySelectorAll('.teacher-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.teacher-section').forEach(s => s.classList.remove('active'));
+  const tabs = ['settings','export'];
+  document.querySelectorAll('.teacher-tab')[tabs.indexOf(tab)].classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function saveStudentCode() {
+  const code = document.getElementById('setting-student-code').value.trim();
+  if (!code) { showToast('⚠️ Code vide !'); return; }
+  setConfig('student_code', code);
+  showToast('✅ Code élève mis à jour !');
+}
+function saveTeacherCode() {
+  const code = document.getElementById('setting-new-teacher-code').value.trim();
+  if (!code) { showToast('⚠️ Code vide !'); return; }
+  setConfig('teacher_code', code);
+  showToast('✅ Code professeur mis à jour !');
+}
+function resetAllData() {
+  if (confirm('⚠️ Réinitialiser TOUTES les données élèves ? Cette action est irréversible.')) {
+    try { localStorage.removeItem('gramy_students'); } catch(e) {}
+    showToast('✅ Données réinitialisées');
+  }
+}
+
+// =====================================================
+// EXPORT UPDATED HTML
+// =====================================================
+function validateNewExercises() {
+  const txt = document.getElementById('new-exercises-json').value.trim();
+  const result = document.getElementById('json-validation-result');
+  if (!txt) { result.innerHTML = '<span style="color:#FFB3B3">⚠️ Champ vide.</span>'; return null; }
+  try {
+    const data = JSON.parse(txt);
+    if (!Array.isArray(data)) throw new Error('Doit être un tableau JSON []');
+    data.forEach((ex, i) => {
+      if (!ex.themeId || !ex.themeName || !ex.level || !ex.exerciseNum || !ex.type || !ex.questions)
+        throw new Error('Exercice ' + (i+1) + ' : champs manquants (themeId, themeName, level, exerciseNum, type, questions)');
+    });
+    result.innerHTML = `<span style="color:#90EE90">✅ JSON valide – ${data.length} exercice(s) prêt(s) à intégrer.</span>`;
+    return data;
+  } catch(e) {
+    result.innerHTML = `<span style="color:#FFB3B3">❌ Erreur JSON : ${e.message}</span>`;
+    return null;
+  }
+}
+
+function downloadUpdatedHTML() {
+  const newEx = validateNewExercises();
+  if (!newEx) return;
+  // get current page source and replace EXERCISES array
+  fetch(window.location.href)
+    .then(r => r.text())
+    .then(src => {
+      const combined = [...EXERCISES, ...newEx];
+      const newJson = JSON.stringify(combined, null, 2);
+      const marker = 'const EXERCISES = ';
+      const start = src.indexOf(marker);
+      const end = src.indexOf(';\n\n// =====================================================\n// CONFIG', start);
+      if (start === -1 || end === -1) {
+        showToast('⚠️ Impossible de localiser les données. Téléchargement du fichier actuel.');
+        downloadBlob(src, 'index.html');
+        return;
+      }
+      const updated = src.substring(0, start + marker.length) + newJson + src.substring(end);
+      downloadBlob(updated, 'index.html');
+      showToast('✅ Fichier téléchargé avec ' + combined.length + ' exercices !');
+    })
+    .catch(() => {
+      showToast('⚠️ Impossible de récupérer le fichier source (mode local ?)');
+    });
+}
+
+function downloadBlob(content, filename) {
+  const blob = new Blob([content], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+</script>
+</body>
+</html>
