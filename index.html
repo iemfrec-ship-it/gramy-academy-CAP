@@ -4,17 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GRAMY – Anglais CAP</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* System font fallbacks – no external requests */
+</style>
 <style>
 :root{--gold:#FFD700;--gold-dark:#B8860B;--gold-light:#FFF8DC;--crimson:#8B0000;--crimson-light:#DC143C;--navy:#08081e;--navy-mid:#14144a;--parchment:#F5E6C8;--silver:#B0B8C8;--purple:#4B0082;--purple-light:#7B2FBE}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Lato',sans-serif;background:var(--navy);min-height:100vh;color:var(--parchment);background-image:radial-gradient(ellipse at 20% 20%,rgba(75,0,130,.25) 0,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,0,0,.18) 0,transparent 50%)}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--navy);min-height:100vh;color:var(--parchment);background-image:radial-gradient(ellipse at 20% 20%,rgba(75,0,130,.25) 0,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(139,0,0,.18) 0,transparent 50%)}
 #stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
 .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite alternate}
 @keyframes twinkle{0%{opacity:.08;transform:scale(1)}100%{opacity:.7;transform:scale(1.4)}}
 #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
 .app-header{text-align:center;padding:18px 20px 12px;border-bottom:1px solid rgba(255,215,0,.2);background:rgba(8,8,30,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}
-.app-header h1{font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);text-shadow:none;letter-spacing:1px}
+.app-header h1{font-family:'Georgia',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);text-shadow:none;letter-spacing:1px}
 .app-header .subtitle{font-size:.78rem;color:var(--silver);letter-spacing:2px;margin-top:2px;text-transform:uppercase}
 .main-content{flex:1;padding:20px;max-width:860px;margin:0 auto;width:100%}
 .screen{display:none;animation:fadeIn .35s ease}
@@ -22,8 +24,8 @@ body{font-family:'Lato',sans-serif;background:var(--navy);min-height:100vh;color
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .card{background:linear-gradient(135deg,rgba(20,20,74,.9),rgba(8,8,30,.95));border:1px solid rgba(255,215,0,.25);border-radius:14px;padding:28px;box-shadow:0 6px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,215,0,.08);position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.card-title{font-family:'Cinzel',serif;color:var(--gold);font-size:1.3rem;margin-bottom:20px;text-align:center;letter-spacing:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 26px;border-radius:8px;font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;border:none;transition:all .22s ease;letter-spacing:1px;text-transform:uppercase;position:relative;overflow:hidden}
+.card-title{font-family:'Georgia',serif;color:var(--gold);font-size:1.3rem;margin-bottom:20px;text-align:center;letter-spacing:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 26px;border-radius:8px;font-family:'Segoe UI',Arial,sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;border:none;transition:all .22s ease;letter-spacing:1px;text-transform:uppercase;position:relative;overflow:hidden}
 .btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-dark));color:var(--navy);box-shadow:0 3px 14px rgba(255,215,0,.25)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(255,215,0,.45)}
 .btn-crimson{background:linear-gradient(135deg,var(--crimson),var(--crimson-light),var(--crimson));color:#fff;box-shadow:0 3px 14px rgba(220,20,60,.25)}
@@ -34,16 +36,16 @@ body{font-family:'Lato',sans-serif;background:var(--navy);min-height:100vh;color
 .btn-green:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(30,120,30,.4)}
 .btn-sm{padding:8px 16px;font-size:.8rem}
 .btn-full{width:100%;margin-top:9px}
-.input-field{width:100%;padding:11px 15px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.28);color:var(--parchment);font-size:1rem;font-family:'Lato',sans-serif;transition:border-color .2s,box-shadow .2s;outline:none}
+.input-field{width:100%;padding:11px 15px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.28);color:var(--parchment);font-size:1rem;font-family:'Segoe UI',Arial,sans-serif;transition:border-color .2s,box-shadow .2s;outline:none}
 .input-field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,.12)}
 .input-field::placeholder{color:rgba(245,230,200,.35)}
 select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .input-label{font-size:.8rem;color:var(--silver);margin-bottom:5px;display:block;letter-spacing:1px;text-transform:uppercase}
 /* HOME */
 .home-logo{text-align:center;padding:36px 0 24px}
-.home-logo .crest{font-size:5rem;display:block;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 18px gold)}
+
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.home-logo h2{font-family:'Cinzel',serif;font-size:2rem;color:var(--gold);letter-spacing:5px;text-shadow:0 0 28px rgba(255,215,0,.4);margin-top:10px}
+.home-logo h2{font-family:'Georgia',serif;font-size:2rem;color:var(--gold);letter-spacing:5px;text-shadow:0 0 28px rgba(255,215,0,.4);margin-top:10px}
 .home-logo p{color:var(--silver);font-size:.88rem;letter-spacing:2px;margin-top:6px}
 .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
 @media(max-width:540px){.portal-grid{grid-template-columns:1fr}}
@@ -53,18 +55,18 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .portal-card.student::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .portal-card.teacher::before{background:linear-gradient(90deg,transparent,var(--crimson-light),transparent)}
 .portal-card .icon{font-size:2.8rem;display:block;margin-bottom:10px}
-.portal-card h3{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;letter-spacing:2px}
+.portal-card h3{font-family:'Georgia',serif;color:var(--gold);font-size:1rem;letter-spacing:2px}
 .portal-card p{color:var(--silver);font-size:.78rem;margin-top:7px}
 /* STUDENT WELCOME */
 .student-welcome{background:linear-gradient(135deg,rgba(75,0,130,.25),rgba(139,0,0,.15));border:1px solid rgba(255,215,0,.18);border-radius:11px;padding:18px;margin-bottom:20px;text-align:center}
-.student-welcome h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+.student-welcome h2{font-family:'Georgia',serif;color:var(--gold);font-size:1.2rem;letter-spacing:2px}
 .class-badge{display:inline-block;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);border-radius:20px;padding:3px 14px;font-size:.78rem;color:var(--gold);margin-top:7px;letter-spacing:2px}
 /* THEMES */
 .themes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .theme-card{background:linear-gradient(135deg,rgba(20,20,74,.88),rgba(8,8,30,.94));border:1px solid rgba(255,215,0,.18);border-radius:13px;padding:18px;cursor:pointer;transition:all .28s ease;position:relative;overflow:hidden}
 .theme-card:hover{transform:translateY(-3px);border-color:rgba(255,215,0,.48);box-shadow:0 9px 28px rgba(0,0,0,.38)}
 .theme-card .theme-icon{font-size:1.8rem;margin-bottom:8px;display:block}
-.theme-card h3{font-family:'Cinzel',serif;color:var(--gold);font-size:.88rem;letter-spacing:1px}
+.theme-card h3{font-family:'Georgia',serif;color:var(--gold);font-size:.88rem;letter-spacing:1px}
 .theme-card .theme-meta{font-size:.74rem;color:var(--silver);margin-top:5px}
 .progress-bar-wrap{margin-top:9px;background:rgba(255,255,255,.07);border-radius:20px;height:5px;overflow:hidden}
 .progress-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--gold-dark),var(--gold));transition:width .5s ease}
@@ -76,7 +78,7 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .levels-header{display:flex;align-items:center;gap:10px;margin-bottom:20px}
 .levels-header .back-btn{cursor:pointer;color:var(--gold);font-size:1.2rem;transition:transform .18s;flex-shrink:0}
 .levels-header .back-btn:hover{transform:translateX(-3px)}
-.levels-header h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem}
+.levels-header h2{font-family:'Georgia',serif;color:var(--gold);font-size:1.1rem}
 .levels-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .level-tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,215,0,.2);background:rgba(255,255,255,.04);color:var(--silver);transition:all .2s}
 .level-tab.active,.level-tab:hover{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.45);color:var(--gold)}
@@ -93,7 +95,7 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 /* EXERCISE */
 .exercise-header{margin-bottom:20px}
 .ex-breadcrumb{font-size:.72rem;color:var(--silver);margin-bottom:7px;letter-spacing:1px;text-transform:uppercase}
-.exercise-header h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;letter-spacing:1px}
+.exercise-header h2{font-family:'Georgia',serif;color:var(--gold);font-size:1.1rem;letter-spacing:1px}
 .ex-type-badge{display:inline-block;background:rgba(75,0,130,.28);border:1px solid rgba(123,47,190,.45);border-radius:20px;padding:3px 13px;font-size:.74rem;color:#C77DFF;margin-top:5px;letter-spacing:1px}
 .question-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.13);border-radius:12px;padding:18px;margin-bottom:14px;transition:all .28s}
 .question-card.answered-correct{border-color:rgba(46,125,46,.55);background:rgba(46,125,46,.07)}
@@ -111,7 +113,7 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .qcm-option.disabled{cursor:default;pointer-events:none}
 /* FILL */
 .blank-sentence{font-size:.97rem;line-height:2.2;color:var(--parchment)}
-.blank-input{display:inline-block;border:none;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font-size:.97rem;font-family:'Lato',sans-serif;width:110px;text-align:center;outline:none;padding:0 4px;margin:0 4px;transition:border-color .2s}
+.blank-input{display:inline-block;border:none;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font-size:.97rem;font-family:'Segoe UI',Arial,sans-serif;width:110px;text-align:center;outline:none;padding:0 4px;margin:0 4px;transition:border-color .2s}
 .blank-input.correct{border-color:#4CAF50;color:#90EE90}
 .blank-input.wrong{border-color:#DC143C;color:#FFB3B3}
 /* ORDER */
@@ -144,13 +146,13 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .results-card{text-align:center}
 .score-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(255,215,0,.18);position:relative}
 .score-ring-inner{width:100px;height:100px;border-radius:50%;background:var(--navy-mid);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:1}
-.score-ring-label .score-pct{font-family:'Cinzel',serif;font-size:1.7rem;color:var(--gold);display:block}
+.score-ring-label .score-pct{font-family:'Georgia',serif;font-size:1.7rem;color:var(--gold);display:block}
 .score-ring-label .score-sub{font-size:.72rem;color:var(--silver)}
 .result-message{font-size:1.05rem;color:var(--parchment);margin-bottom:18px}
-.result-message strong{color:var(--gold);font-family:'Cinzel',serif}
+.result-message strong{color:var(--gold);font-family:'Georgia',serif}
 /* TEACHER */
 .teacher-header{background:linear-gradient(135deg,rgba(139,0,0,.18),rgba(75,0,130,.18));border:1px solid rgba(220,20,60,.28);border-radius:11px;padding:18px;margin-bottom:20px;text-align:center}
-.teacher-header h2{font-family:'Cinzel',serif;color:var(--crimson-light);font-size:1.2rem;letter-spacing:2px}
+.teacher-header h2{font-family:'Georgia',serif;color:var(--crimson-light);font-size:1.2rem;letter-spacing:2px}
 .teacher-tabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
 .teacher-tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--silver);transition:all .18s}
 .teacher-tab.active{background:rgba(220,20,60,.18);border-color:rgba(220,20,60,.45);color:var(--crimson-light)}
@@ -158,7 +160,7 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 .teacher-section.active{display:block;animation:fadeIn .3s ease}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin-bottom:20px}
 .stat-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.18);border-radius:9px;padding:14px;text-align:center}
-.stat-box .stat-val{font-family:'Cinzel',serif;font-size:1.8rem;color:var(--gold)}
+.stat-box .stat-val{font-family:'Georgia',serif;font-size:1.8rem;color:var(--gold)}
 .stat-box .stat-lbl{font-size:.72rem;color:var(--silver);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
 .student-list{display:flex;flex-direction:column;gap:7px}
 .student-row{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:rgba(255,255,255,.04);border-radius:9px;border:1px solid rgba(255,255,255,.07);flex-wrap:wrap;gap:7px}
@@ -171,12 +173,12 @@ select.input-field option{background:var(--navy-mid);color:var(--parchment)}
 /* FOOTER */
 .app-footer{text-align:center;padding:14px 20px;border-top:1px solid rgba(255,215,0,.1);background:rgba(8,8,30,.85);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .footer-text{font-size:.74rem;color:rgba(255,255,255,.3);letter-spacing:1px}
-.rgpd-btn{font-size:.72rem;color:rgba(255,215,0,.45);cursor:pointer;border:1px solid rgba(255,215,0,.18);border-radius:20px;padding:3px 11px;transition:all .18s;background:none;font-family:'Lato',sans-serif}
+.rgpd-btn{font-size:.72rem;color:rgba(255,215,0,.45);cursor:pointer;border:1px solid rgba(255,215,0,.18);border-radius:20px;padding:3px 11px;transition:all .18s;background:none;font-family:'Segoe UI',Arial,sans-serif}
 .rgpd-btn:hover{color:var(--gold);border-color:rgba(255,215,0,.45)}
 /* ID COLS */
 .id-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 /* RGPD */
-.rgpd-content h3{font-family:'Cinzel',serif;color:var(--gold);margin-bottom:10px;margin-top:16px}
+.rgpd-content h3{font-family:'Georgia',serif;color:var(--gold);margin-bottom:10px;margin-top:16px}
 .rgpd-content h3:first-child{margin-top:0}
 .rgpd-content p{color:var(--silver);font-size:.88rem;line-height:1.7;margin-bottom:8px}
 /* MISC */
@@ -202,7 +204,6 @@ textarea.input-field{resize:vertical;min-height:80px}
     <!-- HOME -->
     <div class="screen active" id="screen-home">
       <div class="home-logo">
-        <span class="crest">🏰</span>
         <h2>GRAMY ACADEMY</h2>
         <p>Maîtrise la grammaire anglaise ✨</p>
       </div>
@@ -259,7 +260,7 @@ textarea.input-field{resize:vertical;min-height:80px}
         <h2 id="welcome-name">Bienvenue !</h2>
         <span class="class-badge" id="welcome-class"></span>
       </div>
-      <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase">📚 Choisis ton thème</h3>
+      <h3 style="font-family:'Georgia',serif;color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase">📚 Choisis ton thème</h3>
       <div class="themes-grid" id="themes-grid"></div>
       <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
         <button class="btn btn-navy btn-sm" onclick="exportPDF()">📄 Fiche bilan PDF</button>
@@ -332,52 +333,20 @@ textarea.input-field{resize:vertical;min-height:80px}
 
     <!-- TEACHER DASHBOARD -->
     <div class="screen" id="screen-teacher-dashboard">
-      <div class="teacher-header"><h2>📜 Tableau de Bord Professeur</h2></div>
-      <div class="teacher-tabs">
-        <div class="teacher-tab active" onclick="switchTeacherTab('settings')">⚙️ Paramètres</div>
-        <div class="teacher-tab" onclick="switchTeacherTab('export')">📤 Mise à jour</div>
-      </div>
+      <div class="teacher-header"><h2>📜 Espace Professeur</h2></div>
 
-      <div class="teacher-section active" id="tab-settings">
-        <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span style="font-size:2rem">🔑</span>
           <div>
-            <label class="input-label">Code élève actuel</label>
-            <div style="display:flex;gap:9px;align-items:center">
-              <input class="input-field" id="setting-student-code" placeholder="Code élève" style="flex:1">
-              <button class="btn btn-gold btn-sm" onclick="saveStudentCode()">💾 Sauver</button>
-            </div>
-          </div>
-          <div>
-            <label class="input-label">Nouveau code professeur</label>
-            <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
-              <input type="password" class="input-field" id="setting-new-teacher-code" placeholder="Nouveau code" style="flex:1">
-              <button class="btn btn-crimson btn-sm" onclick="saveTeacherCode()">💾 Sauver</button>
-            </div>
-          </div>
-          <div>
-            <label class="input-label">Réinitialiser les données élèves</label>
-            <button class="btn btn-navy btn-sm" onclick="resetAllData()">⚠️ Réinitialiser tout</button>
+            <div style="color:var(--silver);font-size:.78rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Code d'accès élèves</div>
+            <div style="font-family:'Georgia',serif;font-size:1.4rem;color:var(--gold);letter-spacing:3px;font-weight:700">CAPAS2627</div>
+            <div style="color:var(--silver);font-size:.76rem;margin-top:4px">Ce code est fixé dans le fichier. Pour le modifier, recontacter le développeur de l'appli.</div>
           </div>
         </div>
       </div>
 
-      <div class="teacher-section" id="tab-export">
-        <div class="card">
-          <h3 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:11px">📤 Ajouter des exercices</h3>
-          <p style="color:var(--silver);font-size:.86rem;line-height:1.65;margin-bottom:14px">
-            Collez ici le JSON des nouveaux exercices (même format que les exercices existants), puis téléchargez le fichier HTML mis à jour pour le redéployer sur GitHub / Vercel.
-          </p>
-          <label class="input-label">JSON des nouveaux exercices</label>
-          <textarea class="input-field" id="new-exercises-json" rows="7" placeholder='[{"themeId":7,"themeName":"...","level":1,...}]'></textarea>
-          <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
-            <button class="btn btn-navy btn-sm" onclick="validateNewExercises()">✔ Valider JSON</button>
-            <button class="btn btn-gold btn-sm" onclick="downloadUpdatedHTML()">⬇ Télécharger HTML mis à jour</button>
-          </div>
-          <div id="json-validation-result" style="margin-top:11px;font-size:.84rem"></div>
-        </div>
-      </div>
-
-      <div style="margin-top:20px">
+      <div style="margin-top:8px">
         <button class="btn btn-navy btn-sm" onclick="logout()">🚪 Déconnexion</button>
       </div>
     </div>
@@ -387,15 +356,23 @@ textarea.input-field{resize:vertical;min-height:80px}
       <div class="card">
         <div class="card-title">🔒 Confidentialité &amp; RGPD</div>
         <div class="rgpd-content">
-          <h3>Données collectées</h3>
-          <p>Cette application collecte uniquement les données nécessaires à son fonctionnement pédagogique : les deux premières lettres du prénom et du nom, la classe, et les résultats aux exercices.</p>
-          <h3>Stockage</h3>
-          <p>Toutes les données sont stockées localement dans votre navigateur (localStorage). Aucune donnée n'est transmise à un serveur externe.</p>
-          <h3>Finalité</h3>
-          <p>Les données sont utilisées uniquement dans le cadre de l'apprentissage de la grammaire anglaise et du suivi pédagogique.</p>
-          <h3>Vos droits</h3>
-          <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression. Contactez votre enseignant pour exercer ces droits.</p>
-          <p style="color:rgba(245,230,200,.35);font-size:.78rem;margin-top:18px">Cette page sera complétée ultérieurement.</p>
+          <h3>Protection des données personnelles</h3>
+          <p>Cette application est un outil pédagogique développé pour un usage en classe.</p>
+
+          <h3>Aucune transmission externe</h3>
+          <p>Aucune donnée n'est transmise à un serveur externe : toutes les informations (identifiant, réponses, score) restent uniquement dans la mémoire de votre navigateur, le temps de la partie en cours.</p>
+          <p>Aucun cookie tiers, aucun traceur publicitaire, aucun appel à une API externe n'est utilisé.</p>
+
+          <h3>Données saisies</h3>
+          <p>Les seules données saisies sont : les deux premières lettres de votre prénom et de votre nom (utilisées uniquement pour générer un identifiant au format XX-YY, sans jamais collecter votre identité complète), ainsi que vos réponses aux exercices.</p>
+
+          <h3>Durée de conservation</h3>
+          <p>Ces données ne sont jamais sauvegardées de façon permanente : elles disparaissent automatiquement si vous rechargez ou fermez la page. Pensez à télécharger votre PDF de résultats avant de quitter l'application.</p>
+
+          <h3>PDF de résultats</h3>
+          <p>Le PDF généré est créé localement dans votre navigateur ; il n'est envoyé à personne automatiquement. C'est à vous de le transmettre à votre professeur.</p>
+
+
         </div>
         <button class="btn btn-navy btn-sm" onclick="goBack()" style="margin-top:16px">← Retour</button>
       </div>
@@ -4885,7 +4862,7 @@ const EXERCISES = [
 // =====================================================
 // CONFIG & STATE
 // =====================================================
-const DEFAULT_STUDENT_CODE = 'anglais2024';
+const DEFAULT_STUDENT_CODE = 'CAPAS2627';
 const DEFAULT_TEACHER_CODE = '0504';
 
 function getConfig(key, def) {
@@ -5471,95 +5448,12 @@ function checkTeacherCode() {
 }
 
 function showTeacherDashboard() {
-  // load settings
-  document.getElementById('setting-student-code').value = getConfig('student_code', DEFAULT_STUDENT_CODE);
-  document.getElementById('setting-new-teacher-code').value = '';
-  switchTeacherTab('settings');
   showScreen('screen-teacher-dashboard');
 }
 
-function switchTeacherTab(tab) {
-  document.querySelectorAll('.teacher-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.teacher-section').forEach(s => s.classList.remove('active'));
-  const tabs = ['settings','export'];
-  document.querySelectorAll('.teacher-tab')[tabs.indexOf(tab)].classList.add('active');
-  document.getElementById('tab-' + tab).classList.add('active');
-}
 
-function saveStudentCode() {
-  const code = document.getElementById('setting-student-code').value.trim();
-  if (!code) { showToast('⚠️ Code vide !'); return; }
-  setConfig('student_code', code);
-  showToast('✅ Code élève mis à jour !');
-}
-function saveTeacherCode() {
-  const code = document.getElementById('setting-new-teacher-code').value.trim();
-  if (!code) { showToast('⚠️ Code vide !'); return; }
-  setConfig('teacher_code', code);
-  showToast('✅ Code professeur mis à jour !');
-}
-function resetAllData() {
-  if (confirm('⚠️ Réinitialiser TOUTES les données élèves ? Cette action est irréversible.')) {
-    try { localStorage.removeItem('gramy_students'); } catch(e) {}
-    showToast('✅ Données réinitialisées');
-  }
-}
 
-// =====================================================
-// EXPORT UPDATED HTML
-// =====================================================
-function validateNewExercises() {
-  const txt = document.getElementById('new-exercises-json').value.trim();
-  const result = document.getElementById('json-validation-result');
-  if (!txt) { result.innerHTML = '<span style="color:#FFB3B3">⚠️ Champ vide.</span>'; return null; }
-  try {
-    const data = JSON.parse(txt);
-    if (!Array.isArray(data)) throw new Error('Doit être un tableau JSON []');
-    data.forEach((ex, i) => {
-      if (!ex.themeId || !ex.themeName || !ex.level || !ex.exerciseNum || !ex.type || !ex.questions)
-        throw new Error('Exercice ' + (i+1) + ' : champs manquants (themeId, themeName, level, exerciseNum, type, questions)');
-    });
-    result.innerHTML = `<span style="color:#90EE90">✅ JSON valide – ${data.length} exercice(s) prêt(s) à intégrer.</span>`;
-    return data;
-  } catch(e) {
-    result.innerHTML = `<span style="color:#FFB3B3">❌ Erreur JSON : ${e.message}</span>`;
-    return null;
-  }
-}
 
-function downloadUpdatedHTML() {
-  const newEx = validateNewExercises();
-  if (!newEx) return;
-  // get current page source and replace EXERCISES array
-  fetch(window.location.href)
-    .then(r => r.text())
-    .then(src => {
-      const combined = [...EXERCISES, ...newEx];
-      const newJson = JSON.stringify(combined, null, 2);
-      const marker = 'const EXERCISES = ';
-      const start = src.indexOf(marker);
-      const end = src.indexOf(';\n\n// =====================================================\n// CONFIG', start);
-      if (start === -1 || end === -1) {
-        showToast('⚠️ Impossible de localiser les données. Téléchargement du fichier actuel.');
-        downloadBlob(src, 'index.html');
-        return;
-      }
-      const updated = src.substring(0, start + marker.length) + newJson + src.substring(end);
-      downloadBlob(updated, 'index.html');
-      showToast('✅ Fichier téléchargé avec ' + combined.length + ' exercices !');
-    })
-    .catch(() => {
-      showToast('⚠️ Impossible de récupérer le fichier source (mode local ?)');
-    });
-}
-
-function downloadBlob(content, filename) {
-  const blob = new Blob([content], { type: 'text/html' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-}
 </script>
 </body>
 </html>
