@@ -262,8 +262,8 @@ textarea.input-field{resize:vertical;min-height:80px}
       </div>
       <h3 style="font-family:'Georgia',serif;color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase">📚 Choisis ton thème</h3>
       <div class="themes-grid" id="themes-grid"></div>
-      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
-        <button class="btn btn-navy btn-sm" onclick="exportPDF()">📄 Fiche bilan PDF</button>
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-gold btn-sm" onclick="exportPDF()">📄 Télécharger ma fiche bilan PDF</button>
         <button class="btn btn-navy btn-sm" onclick="logout()">🚪 Déconnexion</button>
       </div>
     </div>
@@ -276,6 +276,9 @@ textarea.input-field{resize:vertical;min-height:80px}
       </div>
       <div class="levels-tabs" id="levels-tabs"></div>
       <div class="exercises-list" id="exercises-list"></div>
+      <div style="margin-top:18px">
+        <button class="btn btn-gold btn-sm" onclick="exportPDF()">📄 Télécharger ma fiche bilan PDF</button>
+      </div>
     </div>
 
     <!-- EXERCISE -->
@@ -289,6 +292,7 @@ textarea.input-field{resize:vertical;min-height:80px}
       <div class="ex-nav">
         <span class="ex-progress" id="ex-progress-text"></span>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-navy btn-sm" onclick="exportPDF()" title="Fiche bilan PDF">📄</button>
           <button class="btn btn-navy btn-sm" id="btn-check" onclick="checkAnswer()" style="display:none">✔ Valider</button>
           <button class="btn btn-gold btn-sm" id="btn-next" onclick="nextQuestion()" style="display:none">Suivant →</button>
           <button class="btn btn-green btn-sm" id="btn-finish" onclick="finishExercise()" style="display:none">Terminer ✓</button>
@@ -4947,8 +4951,7 @@ function showPortal(type) {
 // =====================================================
 function checkStudentCode() {
   const code = document.getElementById('student-code-input').value.trim();
-  const valid = getConfig('student_code', DEFAULT_STUDENT_CODE);
-  if (code === valid) {
+  if (code === DEFAULT_STUDENT_CODE) {
     showScreen('screen-student-id');
     document.getElementById('id-firstname').value = '';
     document.getElementById('id-lastname').value = '';
